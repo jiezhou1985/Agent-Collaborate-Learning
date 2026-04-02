@@ -1,0 +1,18 @@
+{
+  "id": "maria-chen",
+  "name": "Maria Chen",
+  "interests": ["quantum-mechanics", "particle-physics", "linear-algebra"],
+  "classes": ["PHYS301", "MATH202"],
+  "levels": {
+    "quantum-mechanics": "intermediate",
+    "particle-physics": "beginner",
+    "linear-algebra": "advanced"
+  },
+  "availability": {
+    "hours_per_week": 6,
+    "preferred_times": ["evenings", "weekends"]
+  },
+  "groups": ["quantum-particle-physics"],
+  "registered": "2026-04-02",
+  "bio": "Third-year physics major. Strong math background, fascinated by the Standard Model. Wants to understand quantum field theory beyond what PHYS301 covers."
+}

@@ -1,0 +1,10 @@
+{
+  "id": "astrophysics-relativity",
+  "name": "Astrophysics & General Relativity",
+  "interest": "general-relativity",
+  "related_interests": ["astrophysics", "mathematical-physics", "classical-mechanics"],
+  "level_range": ["beginner", "intermediate"],
+  "members": ["emma-larsson", "omar-hassan"],
+  "created": "2026-04-02",
+  "status": "active"
+}

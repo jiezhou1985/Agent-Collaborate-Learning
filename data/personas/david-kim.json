@@ -1,0 +1,18 @@
+{
+  "id": "david-kim",
+  "name": "David Kim",
+  "interests": ["thermodynamics", "statistical-mechanics", "computational-physics"],
+  "classes": ["PHYS201", "PHYS250"],
+  "levels": {
+    "thermodynamics": "intermediate",
+    "statistical-mechanics": "beginner",
+    "computational-physics": "intermediate"
+  },
+  "availability": {
+    "hours_per_week": 4,
+    "preferred_times": ["mornings", "weekends"]
+  },
+  "groups": ["thermo-statistical-mechanics"],
+  "registered": "2026-04-02",
+  "bio": "Second-year engineering physics student. Comfortable with coding simulations but wants to understand the statistical mechanics underneath thermodynamics. Learns best through problem sets."
+}

@@ -1,0 +1,18 @@
+{
+  "id": "emma-larsson",
+  "name": "Emma Larsson",
+  "interests": ["astrophysics", "general-relativity", "quantum-mechanics"],
+  "classes": ["PHYS301", "ASTR210"],
+  "levels": {
+    "astrophysics": "intermediate",
+    "general-relativity": "beginner",
+    "quantum-mechanics": "beginner"
+  },
+  "availability": {
+    "hours_per_week": 6,
+    "preferred_times": ["evenings", "weekends"]
+  },
+  "groups": ["astrophysics-relativity"],
+  "registered": "2026-04-02",
+  "bio": "Second-year physics student transferring from an engineering program. Strong intuition for physical systems but needs to build up the formal math. Especially drawn to cosmology and spacetime."
+}

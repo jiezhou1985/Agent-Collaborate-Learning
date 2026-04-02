@@ -1,0 +1,222 @@
+---
+name: group-formation
+description: Use when a user wants to register new members, find learning partners by shared interests, create or edit learning groups, or list existing groups and members.
+---
+
+# Group Formation
+
+## When to Use
+
+- Register a new member
+- Find learning partners for a topic
+- Create a new learning group
+- Add or remove members from an existing group
+- List existing groups or members
+
+## Data Locations
+
+- Personas (potential members, not yet committed): `data/personas/{member-id}.json`
+- Members (confirmed, assigned to groups): `data/members/{member-id}.json`
+- Groups: `data/groups/{group-id}.json`
+
+## Lifecycle: Persona -> Member
+
+Personas in `data/personas/` are candidates who have registered interest but have **not yet joined** a group. Once a persona decides to join one or more groups, they are **promoted to a member**:
+
+1. Run the **Auto-Assignment Flow** to match the persona to group(s).
+2. Present the matched group(s) and get confirmation from the persona.
+3. Update the persona's `groups` array with all matched group IDs.
+4. **Move** the file from `data/personas/{id}.json` to `data/members/{id}.json`.
+5. Add the member's ID to each matched group's `members` array in `data/groups/`.
+6. A member can belong to **multiple groups** -- assign to every group with overlap score >= 1, not just the top one.
+
+A person stays in `data/personas/` until they commit. Once moved to `data/members/`, they are active participants tracked by progress-tracking.
+
+## Member Registration Flow
+
+1. Ask for:
+   - **Name** (required)
+   - **Interests** -- list of topics (required)
+   - **Current classes** -- list of class names/codes (optional)
+   - **Self-assessed level per interest** -- beginner / intermediate / advanced
+   - **Availability** -- hours per week, preferred times
+2. Generate `member-id` as lowercase hyphenated name (e.g., `jane-doe`).
+3. Write member JSON:
+
+```json
+{
+  "id": "jane-doe",
+  "name": "Jane Doe",
+  "interests": ["linear-algebra", "machine-learning"],
+  "classes": ["MATH201"],
+  "levels": {
+    "linear-algebra": "intermediate",
+    "machine-learning": "beginner"
+  },
+  "availability": {
+    "hours_per_week": 5,
+    "preferred_times": ["evenings", "weekends"]
+  },
+  "groups": [],
+  "registered": "2026-04-02"
+}
+```
+
+4. Confirm registration. The new persona file is saved to `data/personas/`.
+5. Run the **Auto-Assignment** flow below to match groups.
+6. On confirmation, **promote** persona to member (move file to `data/members/`).
+
+## Auto-Assignment Flow (New Joiner)
+
+When a new persona decides to join, match and promote them:
+
+### Step 1: Score all groups
+1. Read all existing group JSONs from `data/groups/`.
+2. Collect the persona's `interests` list from `data/personas/{id}.json`.
+3. For each group, compute an **interest overlap score**:
+   - +2 for each match against the group's `interest` (primary topic)
+   - +1 for each match against the group's `related_interests`
+4. Rank groups by overlap score (highest first).
+
+### Step 2: Assign to ALL matching groups
+5. Collect **every group with score >= 1** (not just the top one). A person can join multiple groups.
+6. Present the matches to the user for confirmation:
+   - Show each matched group, its score, and the overlapping interests
+   - The user may opt out of specific groups if they choose
+
+### Step 3: Promote persona to member
+7. **If at least one matching group exists**:
+   - Update the persona's `groups` array with all confirmed group IDs.
+   - Move the file: `data/personas/{id}.json` -> `data/members/{id}.json`
+   - Append the member's ID to each group's `members` array in `data/groups/`.
+   - Announce: "{Name} has joined {N} group(s): {group names}."
+8. **If no matching group exists** (all scores = 0):
+   - Create a new group under `data/groups/` using the persona's primary interest.
+   - Set the persona as the first member.
+   - Set group `interest` to their top interest, `related_interests` from remaining interests.
+   - Move the file to `data/members/`.
+   - Announce: "No existing group matched. Created new group: {Group Name}. {Name} is the founding member."
+
+### Group JSON Schema (with related_interests)
+
+```json
+{
+  "id": "quantum-particle-physics",
+  "name": "Quantum & Particle Physics",
+  "interest": "quantum-mechanics",
+  "related_interests": ["particle-physics", "nuclear-physics", "optics"],
+  "level_range": ["beginner", "intermediate", "advanced"],
+  "members": ["maria-chen", "priya-sharma", "sofia-petrov", "lily-tanaka"],
+  "created": "2026-04-02",
+  "status": "active"
+}
+```
+
+## Interest Matching Algorithm
+
+When matching members, prioritize in this order:
+
+1. **Shared interest** (exact topic match) -- **required**
+2. **Ability proximity** -- prefer grouping similar levels, but always allow mixed levels (beginners learn from intermediates, intermediates solidify by teaching). Never gate on ability.
+3. **Schedule overlap** -- prefer compatible availability windows
+4. **Class overlap** -- bonus if members share a current class (enables "extension" learning plans)
+
+To find matches:
+1. Read all persona JSON files from `data/personas/`
+2. Filter by shared interest with the target member or topic
+3. Rank by the criteria above
+4. Present top matches as a table
+
+## Group Creation Flow
+
+1. Identify 2+ members with a shared interest (or accept user-specified members).
+2. Propose a group name and confirm with the user.
+3. Generate `group-id` as lowercase hyphenated slug (e.g., `ml-beginners-spring26`).
+4. Write group JSON:
+
+```json
+{
+  "id": "ml-beginners-spring26",
+  "name": "ML Beginners Spring 2026",
+  "interest": "machine-learning",
+  "level_range": ["beginner", "intermediate"],
+  "members": ["jane-doe", "john-smith"],
+  "created": "2026-04-02",
+  "status": "active"
+}
+```
+
+5. Update each member's `groups` array in their JSON file.
+6. Suggest next steps: collect materials, create a learning plan.
+
+## Quit Flow (Member Leaves Group)
+
+When a member wants to quit one or more groups:
+
+### Step 1: Identify what to quit
+1. Ask for (or receive): **member-id** and **group-id(s)** to quit.
+2. Read `data/members/{member-id}.json` and verify the member exists and belongs to those groups.
+
+### Step 2: Remove from each group
+3. For each group the member is quitting:
+   - Read `data/groups/{group-id}.json`
+   - Remove the member's ID from the group's `members` array
+   - Save the updated group JSON
+   - If the group's `members` array is now empty, set `"status": "inactive"`
+
+### Step 3: Update or demote the member
+4. Remove the quit group ID(s) from the member's `groups` array.
+5. Check how many groups remain:
+   - **If groups remain (>= 1)**: Save the updated member JSON in `data/members/`. The member stays active.
+   - **If no groups remain (0)**: The member has no active participation. **Move** the file from `data/members/{id}.json` back to `data/personas/{id}.json`. Set `groups` to `[]`. Announce: "{Name} has left all groups and has been moved back to personas."
+
+### Step 4: Confirm
+6. Announce what changed:
+   - Which groups the member left
+   - Which groups they still belong to (if any)
+   - Whether they were demoted back to persona status
+7. Clean up any progress data if needed (notify progress-tracking).
+
+### Example
+
+```
+Alex wants to quit "thermo-statistical-mechanics":
+1. Remove "alex-rivera" from thermo-statistical-mechanics.json members
+2. Remove "thermo-statistical-mechanics" from alex-rivera.json groups
+3. Alex still has "astrophysics-relativity" -> stays in data/members/
+-> "Alex Rivera has left Thermo & Statistical Mechanics. Still active in: Astrophysics & General Relativity."
+
+Alex then quits "astrophysics-relativity":
+1. Remove "alex-rivera" from astrophysics-relativity.json members
+2. Remove "astrophysics-relativity" from alex-rivera.json groups
+3. Alex has 0 groups -> move alex-rivera.json to data/personas/
+-> "Alex Rivera has left all groups and has been moved back to personas."
+```
+
+## Group Management
+
+| Action | Steps |
+|---|---|
+| **Add member** | Verify member exists, append to group's `members` array, update member's `groups` array |
+| **Remove member / Quit** | Follow the **Quit Flow** above -- remove from group(s), demote to persona if no groups left |
+| **Deactivate group** | Set `status: "inactive"` in group JSON; run Quit Flow for all remaining members |
+| **List groups** | Read all group JSONs, present as table: Name, Interest, Members, Status |
+| **List members** | Read all member JSONs, present as table: Name, Interests, Levels, Groups |
+| **List personas** | Read all persona JSONs, present as table: Name, Interests, Status (unassigned) |
+
+## Commands Summary
+
+| Action | What to Ask the User |
+|---|---|
+| Register member | Name, interests, classes, levels, availability |
+| Find matches | Interest keyword; searches all members by interest |
+| Create group | Interest + member list, or auto-match from registered members |
+| List groups | No input needed |
+| List members | No input needed, optionally filter by interest |
+| Edit group | Group ID + what to change |
+
+## Output Format
+
+- Always confirm changes by printing the updated JSON and a plain-English summary
+- When listing, use formatted tables
+- After group creation, always suggest the next logical step

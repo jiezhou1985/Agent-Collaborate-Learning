@@ -1,0 +1,18 @@
+{
+  "id": "lily-tanaka",
+  "name": "Lily Tanaka",
+  "interests": ["optics", "quantum-mechanics", "particle-physics"],
+  "classes": ["PHYS205", "PHYS301"],
+  "levels": {
+    "optics": "intermediate",
+    "quantum-mechanics": "beginner",
+    "particle-physics": "beginner"
+  },
+  "availability": {
+    "hours_per_week": 3,
+    "preferred_times": ["weekends"]
+  },
+  "groups": ["quantum-particle-physics"],
+  "registered": "2026-04-02",
+  "bio": "Second-year physics student who got hooked on quantum through an optics lab. Wants to understand the theory behind what she sees in experiments. Limited time due to part-time job but highly motivated."
+}

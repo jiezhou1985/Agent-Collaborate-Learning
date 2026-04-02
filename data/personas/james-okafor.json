@@ -1,0 +1,18 @@
+{
+  "id": "james-okafor",
+  "name": "James Okafor",
+  "interests": ["classical-mechanics", "thermodynamics", "computational-physics"],
+  "classes": ["PHYS201", "CS110"],
+  "levels": {
+    "classical-mechanics": "intermediate",
+    "thermodynamics": "beginner",
+    "computational-physics": "beginner"
+  },
+  "availability": {
+    "hours_per_week": 4,
+    "preferred_times": ["afternoons", "weekends"]
+  },
+  "groups": ["thermo-statistical-mechanics"],
+  "registered": "2026-04-02",
+  "bio": "Second-year double major in physics and CS. Wants to simulate physics problems with code. Struggled with thermo in class and wants a study group to solidify the fundamentals."
+}

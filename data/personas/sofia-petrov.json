@@ -1,0 +1,18 @@
+{
+  "id": "sofia-petrov",
+  "name": "Sofia Petrov",
+  "interests": ["quantum-mechanics", "particle-physics", "nuclear-physics"],
+  "classes": ["PHYS301", "PHYS310"],
+  "levels": {
+    "quantum-mechanics": "advanced",
+    "particle-physics": "intermediate",
+    "nuclear-physics": "intermediate"
+  },
+  "availability": {
+    "hours_per_week": 5,
+    "preferred_times": ["afternoons", "evenings"]
+  },
+  "groups": ["quantum-particle-physics"],
+  "registered": "2026-04-02",
+  "bio": "Fourth-year physics major applying to grad school. Strong in quantum, wants to go deeper into particle physics and the math behind Feynman diagrams. Happy to help others with quantum fundamentals."
+}

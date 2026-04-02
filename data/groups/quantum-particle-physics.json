@@ -1,0 +1,10 @@
+{
+  "id": "quantum-particle-physics",
+  "name": "Quantum & Particle Physics",
+  "interest": "quantum-mechanics",
+  "related_interests": ["particle-physics", "nuclear-physics", "optics"],
+  "level_range": ["beginner", "intermediate", "advanced"],
+  "members": ["maria-chen", "priya-sharma", "sofia-petrov", "lily-tanaka"],
+  "created": "2026-04-02",
+  "status": "active"
+}

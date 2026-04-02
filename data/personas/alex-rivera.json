@@ -1,0 +1,18 @@
+{
+  "id": "alex-rivera",
+  "name": "Alex Rivera",
+  "interests": ["astrophysics", "thermodynamics", "general-relativity"],
+  "classes": ["PHYS201", "ASTR210"],
+  "levels": {
+    "astrophysics": "intermediate",
+    "thermodynamics": "intermediate",
+    "general-relativity": "beginner"
+  },
+  "availability": {
+    "hours_per_week": 7,
+    "preferred_times": ["evenings", "weekends"]
+  },
+  "groups": [],
+  "registered": "2026-04-02",
+  "bio": "Second-year astrophysics enthusiast. Reads about black holes and cosmology in free time. Wants to build the math foundation to actually understand general relativity, not just pop-science descriptions."
+}

@@ -1,0 +1,18 @@
+{
+  "id": "omar-hassan",
+  "name": "Omar Hassan",
+  "interests": ["classical-mechanics", "general-relativity", "mathematical-physics"],
+  "classes": ["PHYS201", "MATH301"],
+  "levels": {
+    "classical-mechanics": "advanced",
+    "general-relativity": "intermediate",
+    "mathematical-physics": "intermediate"
+  },
+  "availability": {
+    "hours_per_week": 5,
+    "preferred_times": ["afternoons", "evenings"]
+  },
+  "groups": ["astrophysics-relativity"],
+  "registered": "2026-04-02",
+  "bio": "Third-year math and physics double major. Loves the elegant math behind physics -- differential geometry, tensor calculus. Working through Carroll's Spacetime and Geometry on his own, wants a group to discuss with."
+}
