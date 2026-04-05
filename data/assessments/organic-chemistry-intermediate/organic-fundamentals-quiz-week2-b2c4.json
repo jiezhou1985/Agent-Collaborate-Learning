@@ -1,0 +1,179 @@
+{
+  "id": "organic-fundamentals-quiz-week2-b2c4",
+  "group_id": "organic-chemistry-intermediate",
+  "title": "Biweekly Quiz 1: Organic Chemistry Fundamentals",
+  "type": "quiz",
+  "covers_weeks": [1, 2],
+  "topics": ["functional-groups", "nomenclature", "stereochemistry", "reaction-mechanisms"],
+  "created": "2026-04-05",
+  "time_limit_minutes": 30,
+  "total_points": 110,
+  "format": {
+    "single_choice_count": 10,
+    "single_choice_points_each": 10,
+    "calculation_count": 1,
+    "calculation_points": 10
+  },
+  "frequency": "biweekly",
+  "questions": [
+    {
+      "number": 1,
+      "type": "multiple-choice",
+      "difficulty": "easy",
+      "points": 10,
+      "question": "Which functional group is present in ethanol (CH₃CH₂OH)?",
+      "options": [
+        "A) Aldehyde",
+        "B) Ketone",
+        "C) Hydroxyl (alcohol)",
+        "D) Carboxyl"
+      ],
+      "correct": "C",
+      "explanation": "The -OH group attached to a saturated carbon is a hydroxyl group, making ethanol an alcohol."
+    },
+    {
+      "number": 2,
+      "type": "multiple-choice",
+      "difficulty": "easy",
+      "points": 10,
+      "question": "What is the IUPAC name for CH₃CH₂CH₂COOH?",
+      "options": [
+        "A) Propanoic acid",
+        "B) Butanoic acid",
+        "C) Pentanoic acid",
+        "D) Butanal"
+      ],
+      "correct": "B",
+      "explanation": "The longest chain including the -COOH group has 4 carbons, making it butanoic acid."
+    },
+    {
+      "number": 3,
+      "type": "multiple-choice",
+      "difficulty": "easy",
+      "points": 10,
+      "question": "How many sigma bonds does a carbon-carbon double bond contain?",
+      "options": [
+        "A) 0",
+        "B) 1",
+        "C) 2",
+        "D) 3"
+      ],
+      "correct": "B",
+      "explanation": "A C=C double bond consists of 1 sigma bond and 1 pi bond. The sigma bond is the stronger, head-on overlap."
+    },
+    {
+      "number": 4,
+      "type": "multiple-choice",
+      "difficulty": "easy",
+      "points": 10,
+      "question": "Which molecule is a chiral molecule?",
+      "options": [
+        "A) CH₄ (methane)",
+        "B) CH₂Cl₂ (dichloromethane)",
+        "C) CHBrClF (bromochlorofluoromethane)",
+        "D) CCl₄ (carbon tetrachloride)"
+      ],
+      "correct": "C",
+      "explanation": "CHBrClF has four different substituents on the central carbon, making it a chiral center with non-superimposable mirror images."
+    },
+    {
+      "number": 5,
+      "type": "multiple-choice",
+      "difficulty": "medium",
+      "points": 10,
+      "question": "In an SN2 reaction, what happens to the stereochemistry at the carbon center?",
+      "options": [
+        "A) Retention of configuration",
+        "B) Inversion of configuration (Walden inversion)",
+        "C) Racemization (50/50 mix)",
+        "D) No change in stereochemistry"
+      ],
+      "correct": "B",
+      "explanation": "SN2 proceeds via backside attack, causing complete inversion of configuration at the stereocenter (Walden inversion)."
+    },
+    {
+      "number": 6,
+      "type": "multiple-choice",
+      "difficulty": "medium",
+      "points": 10,
+      "question": "Which of these is the strongest acid?",
+      "options": [
+        "A) CH₃CH₂OH (ethanol, pKa ≈ 16)",
+        "B) CH₃COOH (acetic acid, pKa ≈ 4.75)",
+        "C) Phenol (pKa ≈ 10)",
+        "D) Water (pKa ≈ 15.7)"
+      ],
+      "correct": "B",
+      "explanation": "The lower the pKa, the stronger the acid. Acetic acid (pKa ≈ 4.75) is the strongest acid listed because resonance stabilization of the acetate ion delocalizes the negative charge."
+    },
+    {
+      "number": 7,
+      "type": "multiple-choice",
+      "difficulty": "medium",
+      "points": 10,
+      "question": "What type of reaction is the conversion of an alkene to an alcohol using H₂O/H₂SO₄?",
+      "options": [
+        "A) Elimination",
+        "B) Substitution",
+        "C) Electrophilic addition",
+        "D) Free radical addition"
+      ],
+      "correct": "C",
+      "explanation": "Acid-catalyzed hydration of an alkene is an electrophilic addition. The proton (electrophile) adds to the double bond first, forming a carbocation, then water attacks."
+    },
+    {
+      "number": 8,
+      "type": "multiple-choice",
+      "difficulty": "medium",
+      "points": 10,
+      "question": "Markovnikov's rule predicts that in HBr addition to propene, the major product is:",
+      "options": [
+        "A) 1-bromopropane",
+        "B) 2-bromopropane",
+        "C) 1,2-dibromopropane",
+        "D) An equal mixture of 1-bromopropane and 2-bromopropane"
+      ],
+      "correct": "B",
+      "explanation": "Markovnikov's rule states that H adds to the carbon with more H atoms, putting Br on the more substituted carbon. This gives 2-bromopropane as the major product."
+    },
+    {
+      "number": 9,
+      "type": "multiple-choice",
+      "difficulty": "medium",
+      "points": 10,
+      "question": "Which intermediate is formed in an SN1 reaction?",
+      "options": [
+        "A) Free radical",
+        "B) Carbanion",
+        "C) Carbocation",
+        "D) Concerted transition state"
+      ],
+      "correct": "C",
+      "explanation": "SN1 is a two-step mechanism: the leaving group departs first to form a carbocation intermediate, then the nucleophile attacks."
+    },
+    {
+      "number": 10,
+      "type": "multiple-choice",
+      "difficulty": "hard",
+      "points": 10,
+      "question": "Which compound would undergo E2 elimination most readily with a strong base?",
+      "options": [
+        "A) 1-bromopropane (primary)",
+        "B) 2-bromo-2-methylpropane (tertiary)",
+        "C) Bromomethane (methyl)",
+        "D) 2-bromopropane (secondary)"
+      ],
+      "correct": "B",
+      "explanation": "E2 is favored by strong, bulky bases and substrates with more beta-hydrogens. Tertiary substrates undergo E2 most readily because SN2 is sterically blocked, and the transition state is stabilized by the more substituted alkene product."
+    },
+    {
+      "number": 11,
+      "type": "problem-solving",
+      "difficulty": "hard",
+      "points": 10,
+      "question": "Consider the reaction of 2-bromobutane with NaOH in ethanol:\n\n(a) Draw or describe the two possible elimination (E2) products.\n(b) Identify which product is the major product and state the rule that predicts this.\n(c) If NaOH were replaced with NaOCH₃ (a bulkier base), would the product ratio change? Explain why.",
+      "rubric": "(a) Two products: but-2-ene (internal alkene) and but-1-ene (terminal alkene). [3 points: 1.5 each]\n(b) But-2-ene is the major product by Zaitsev's rule -- the more substituted alkene is thermodynamically more stable. [4 points: 2 for product, 2 for rule]\n(c) Yes. A bulkier base like NaOCH₃ (or even better, NaOC(CH₃)₃) would increase the proportion of but-1-ene (Hofmann product) because steric hindrance makes the bulky base preferentially abstract the less hindered proton. [3 points]",
+      "max_points": 10
+    }
+  ]
+}

@@ -1,16 +1,17 @@
 {
   "id": "wei-zhang",
   "name": "Wei Zhang",
-  "interests": ["mathematical-modeling", "optimization"],
-  "classes": ["MATH303"],
+  "interests": ["mathematical-modeling", "optimization", "machine-learning"],
+  "classes": ["MATH303", "CS201"],
   "levels": {
     "mathematical-modeling": "intermediate",
-    "optimization": "intermediate"
+    "optimization": "intermediate",
+    "machine-learning": "beginner"
   },
   "availability": {
     "hours_per_week": 6,
     "preferred_times": ["evenings"]
   },
-  "groups": ["mathematical-modeling-intermediate"],
+  "groups": ["mathematical-modeling-intermediate", "machine-learning-beginner"],
   "registered": "2026-04-05"
 }

@@ -8,8 +8,14 @@ Built on [Claude Code](https://claude.ai/code) with a modular skill system.
 
 ## Table of Contents
 
-- [Prerequisites](#prerequisites)
-- [Installation & Setup](#installation--setup)
+- [Software Guide](#software-guide)
+  - [Prerequisites](#prerequisites)
+  - [Installation & Setup](#installation--setup)
+  - [Running the Agent](#running-the-agent)
+  - [Environments](#environments)
+  - [Project File Structure](#project-file-structure)
+  - [Configuration](#configuration)
+  - [Updating & Version Control](#updating--version-control)
 - [Quick Start](#quick-start)
 - [Architecture Overview](#architecture-overview)
 - [User Manual](#user-manual)
@@ -28,56 +34,278 @@ Built on [Claude Code](https://claude.ai/code) with a modular skill system.
 
 ---
 
-## Prerequisites
+## Software Guide
 
-Before using this agent, make sure you have the following:
+This project has **no traditional code dependencies** -- no `package.json`, `requirements.txt`, `Dockerfile`, or build scripts. It is an AI agent built entirely on Claude Code's skill system. All you need is Claude Code and a terminal.
 
-| Requirement | Details |
-|---|---|
-| **Claude Code CLI** | Install from [docs.anthropic.com](https://docs.anthropic.com/en/docs/claude-code). Requires Node.js >= 18. |
-| **Anthropic API key** | Set via `ANTHROPIC_API_KEY` environment variable, or authenticate through Claude Code's built-in login. |
-| **Git** | Required for version control of group data. Any recent version works. |
-| **Terminal** | Bash or Zsh on macOS / Linux. Windows users can use WSL. |
-| **Disk space** | Minimal -- all data is stored as small JSON and Markdown files. |
+### Prerequisites
 
-No additional dependencies (no `package.json`, `requirements.txt`, or external libraries). The agent runs entirely within Claude Code's skill system.
+#### Required software
 
----
+| Software | Version | How to install | Purpose |
+|---|---|---|---|
+| **Node.js** | >= 18 | [nodejs.org](https://nodejs.org/) or `nvm install 18` | Runtime for Claude Code CLI |
+| **Claude Code CLI** | Latest | `npm install -g @anthropic-ai/claude-code` | The AI agent runtime |
+| **Git** | Any recent | [git-scm.com](https://git-scm.com/) or your system package manager | Version control for group data |
 
-## Installation & Setup
+#### Required accounts
 
-### 1. Clone the repository
+| Account | How to get it | Purpose |
+|---|---|---|
+| **Anthropic API key** | Sign up at [console.anthropic.com](https://console.anthropic.com/) | Powers the AI agent |
+
+Set your API key via environment variable:
+
+```bash
+export ANTHROPIC_API_KEY="sk-ant-..."
+```
+
+Or add it to your shell profile (`~/.bashrc`, `~/.zshrc`) for persistence:
+
+```bash
+echo 'export ANTHROPIC_API_KEY="sk-ant-..."' >> ~/.bashrc
+source ~/.bashrc
+```
+
+Alternatively, Claude Code supports built-in authentication -- run `claude` and follow the login prompts.
+
+#### Supported platforms
+
+| Platform | Shell | Status |
+|---|---|---|
+| **macOS** | Bash / Zsh | Fully supported |
+| **Linux** (Ubuntu, Debian, etc.) | Bash / Zsh | Fully supported |
+| **Windows** | WSL (Windows Subsystem for Linux) | Supported via WSL |
+| **Windows** | PowerShell / CMD | Not supported natively -- use WSL |
+
+### Installation & Setup
+
+#### Step 1: Install Node.js (if not installed)
+
+```bash
+# Check if Node.js is installed
+node --version    # Should be >= 18
+
+# If not installed, use nvm (recommended):
+curl -o- https://raw.githubusercontent.com/nvm-sh/nvm/v0.39.7/install.sh | bash
+source ~/.bashrc
+nvm install 18
+```
+
+#### Step 2: Install Claude Code CLI
+
+```bash
+npm install -g @anthropic-ai/claude-code
+
+# Verify installation
+claude --version
+```
+
+#### Step 3: Clone the repository
 
 ```bash
 git clone <repository-url>
 cd Agent-Collaborate-Learning
 ```
 
-### 2. Verify the project structure
+#### Step 4: Verify the project structure
 
 ```bash
-ls -la .claude/skills/
+# Check skills are present
+ls .claude/skills/
+# Expected: group-formation/  learning-plan/  material-collection/
+#           orchestrator/      progress-tracking/  quiz-design/
+
+# Check data directories
+ls data/
+# Expected: assessments/  groups/  materials/  members/  personas/
+#           plans/  progress/
 ```
 
-You should see six skill directories: `orchestrator/`, `group-formation/`, `material-collection/`, `learning-plan/`, `quiz-design/`, `progress-tracking/`.
+If any data directories are missing, the agent creates them automatically when needed. You can also create them manually:
 
-### 3. Start the agent
+```bash
+mkdir -p data/{personas,members,groups,materials,plans,assessments,progress}
+```
+
+### Running the Agent
+
+#### Start a session
+
+```bash
+cd Agent-Collaborate-Learning
+claude
+```
+
+That's it. Claude Code automatically:
+1. Reads `.claude/settings.json` for configuration and permissions
+2. Loads all skills from `.claude/skills/`
+3. The orchestrator skill activates and routes your requests
+
+#### What you'll see
+
+```
+$ claude
+
+╭──────────────────────────────────────╮
+│ Claude Code                          │
+│                                      │
+│ /help for help                       │
+╰──────────────────────────────────────╯
+
+>  Type your message here...
+```
+
+Start typing naturally. For example:
+```
+> Hi, I'd like to register as a new member.
+```
+
+#### End a session
+
+Press `Ctrl+C` or type `/exit`. Your data is saved in `data/` -- all JSON and Markdown files persist between sessions.
+
+#### Resume later
+
+Just run `claude` again from the project directory. The agent reads the latest data files on every request, so all groups, members, materials, and progress are available immediately.
+
+### Environments
+
+#### CLI (Terminal)
+
+The primary way to run the agent:
 
 ```bash
 claude
 ```
 
-Claude Code automatically loads the skills from `.claude/skills/` and the configuration from `.claude/settings.json`. The orchestrator skill routes all your requests -- just start talking.
+#### VS Code Extension
 
-### 4. (Optional) Verify data directories
+If you use VS Code, install the [Claude Code extension](https://marketplace.visualstudio.com/items?itemName=anthropic.claude-code):
 
-The agent creates missing directories as needed, but you can confirm the data structure:
+1. Open the `Agent-Collaborate-Learning` folder in VS Code
+2. Open the Claude Code panel (sidebar or `Ctrl+Shift+P` → "Claude Code")
+3. The agent loads the same skills and data automatically
 
-```bash
-ls data/
+#### JetBrains IDEs
+
+Claude Code also has a JetBrains plugin -- open the project folder and use the Claude Code tool window.
+
+#### Web (claude.ai/code)
+
+You can use Claude Code via the web at [claude.ai/code](https://claude.ai/code) with this repository connected.
+
+### Project File Structure
+
+```
+Agent-Collaborate-Learning/
+│
+├── .claude/                        # Agent configuration (DO NOT DELETE)
+│   ├── settings.json               # Permissions, hooks, and tool access rules
+│   └── skills/                     # Modular agent skills (the agent's "brain")
+│       ├── orchestrator/SKILL.md   # Routes requests to the right skill
+│       ├── group-formation/SKILL.md
+│       ├── material-collection/SKILL.md
+│       ├── learning-plan/SKILL.md
+│       ├── quiz-design/SKILL.md
+│       └── progress-tracking/SKILL.md
+│
+├── data/                           # All persistent data (JSON + Markdown)
+│   ├── personas/                   # Registered candidates (not yet in a group)
+│   │   └── {member-id}.json
+│   ├── members/                    # Active members (in 1+ groups)
+│   │   └── {member-id}.json
+│   ├── groups/                     # Group definitions with schedules
+│   │   └── {group-id}.json
+│   ├── materials/                  # Learning resources per group
+│   │   └── {group-id}/
+│   │       ├── index.json          # Catalog of all resources
+│   │       └── {material-id}.md    # Individual resource details
+│   ├── plans/                      # Week-by-week learning plans
+│   │   └── {group-id}/plan.json
+│   ├── assessments/                # Quizzes and tests
+│   │   └── {group-id}/{assessment-id}.json
+│   └── progress/                   # Progress tracking
+│       └── {group-id}/
+│           ├── {member-id}.json    # Per-member progress
+│           └── summary.json        # Group aggregate stats
+│
+└── README.md                       # This file
 ```
 
-Expected: `personas/`, `members/`, `groups/`, `materials/`, `plans/`, `assessments/`, `progress/`.
+**Key points:**
+- `.claude/skills/` contains the agent's behavior -- edit these SKILL.md files to customize how the agent works
+- `data/` is the agent's database -- all state is stored here as flat files
+- No build step, no compilation, no server to start
+
+### Configuration
+
+#### settings.json
+
+The file `.claude/settings.json` controls the agent's permissions and hooks:
+
+```json
+{
+  "permissions": {
+    "allow": ["Bash(git *)", "Read", "Edit", "Write", "Glob", "Grep"],
+    "deny": ["Read(./.entire/metadata/**)"]
+  },
+  "hooks": { ... }
+}
+```
+
+**Permissions** -- what tools the agent is allowed to use:
+- `Bash(git *)` -- can run git commands only (no arbitrary shell commands)
+- `Read`, `Edit`, `Write` -- can read and modify data files
+- `Glob`, `Grep` -- can search files and content
+
+**Hooks** -- lifecycle events (session start/end, tool use). These reference the optional `entire` CLI tool for telemetry. If `entire` is not installed, the hooks are silently skipped and the agent works normally.
+
+#### Customizing agent behavior
+
+To change how the agent operates, edit the SKILL.md files in `.claude/skills/`:
+
+| File | What to edit |
+|---|---|
+| `orchestrator/SKILL.md` | Routing logic, workflow templates, conversation style |
+| `group-formation/SKILL.md` | Registration fields, matching algorithm, scheduling rules |
+| `material-collection/SKILL.md` | Resource types, metadata fields, recommendation logic |
+| `learning-plan/SKILL.md` | Plan structure, design principles, week templates |
+| `quiz-design/SKILL.md` | Quiz format (questions, points, frequency), grading rules |
+| `progress-tracking/SKILL.md` | Status thresholds, report sections, streak rules |
+
+Changes take effect immediately in the next conversation -- no restart needed.
+
+### Updating & Version Control
+
+#### Saving your data with git
+
+The agent modifies files in `data/` as members register, join groups, and take quizzes. To save a snapshot:
+
+```bash
+git add data/
+git commit -m "Update: new members joined, quiz results recorded"
+```
+
+#### Pulling updates
+
+If the repository is updated with new skills or features:
+
+```bash
+git pull origin main
+```
+
+Your `data/` files are preserved as long as there are no conflicts.
+
+#### Resetting to a clean state
+
+To start fresh with only the pre-populated sample data:
+
+```bash
+git checkout -- data/
+```
+
+> **Warning:** This discards all member registrations, quiz results, and progress. Commit your data first if you want to keep it.
 
 ---
 

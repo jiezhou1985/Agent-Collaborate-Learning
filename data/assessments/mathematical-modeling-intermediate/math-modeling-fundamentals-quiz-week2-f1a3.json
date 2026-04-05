@@ -1,0 +1,179 @@
+{
+  "id": "math-modeling-fundamentals-quiz-week2-f1a3",
+  "group_id": "mathematical-modeling-intermediate",
+  "title": "Biweekly Quiz 1: Mathematical Modeling Fundamentals",
+  "type": "quiz",
+  "covers_weeks": [1, 2],
+  "topics": ["modeling-process", "dimensional-analysis", "curve-fitting", "optimization-basics"],
+  "created": "2026-04-05",
+  "time_limit_minutes": 30,
+  "total_points": 110,
+  "format": {
+    "single_choice_count": 10,
+    "single_choice_points_each": 10,
+    "calculation_count": 1,
+    "calculation_points": 10
+  },
+  "frequency": "biweekly",
+  "questions": [
+    {
+      "number": 1,
+      "type": "multiple-choice",
+      "difficulty": "easy",
+      "points": 10,
+      "question": "What is the correct order of the mathematical modeling process?",
+      "options": [
+        "A) Solve → Formulate → Interpret → Identify problem",
+        "B) Identify problem → Formulate model → Solve → Interpret and validate",
+        "C) Formulate model → Identify problem → Interpret → Solve",
+        "D) Interpret → Formulate → Solve → Identify problem"
+      ],
+      "correct": "B",
+      "explanation": "The modeling cycle starts with identifying the real-world problem, then formulating a mathematical model, solving it, and finally interpreting results and validating against reality."
+    },
+    {
+      "number": 2,
+      "type": "multiple-choice",
+      "difficulty": "easy",
+      "points": 10,
+      "question": "What is the primary purpose of dimensional analysis in modeling?",
+      "options": [
+        "A) To make equations look more complex",
+        "B) To verify the consistency of equations and identify key dimensionless parameters",
+        "C) To convert between metric and imperial units",
+        "D) To reduce the number of variables by eliminating constants"
+      ],
+      "correct": "B",
+      "explanation": "Dimensional analysis ensures equations are dimensionally consistent and helps identify fundamental dimensionless groups (via the Buckingham Pi theorem) that govern the system's behavior."
+    },
+    {
+      "number": 3,
+      "type": "multiple-choice",
+      "difficulty": "easy",
+      "points": 10,
+      "question": "In a least-squares curve fitting, what quantity is minimized?",
+      "options": [
+        "A) The sum of the residuals",
+        "B) The sum of the squared residuals",
+        "C) The maximum residual",
+        "D) The product of the residuals"
+      ],
+      "correct": "B",
+      "explanation": "Least-squares fitting minimizes the sum of the squared differences between observed values and the values predicted by the model."
+    },
+    {
+      "number": 4,
+      "type": "multiple-choice",
+      "difficulty": "easy",
+      "points": 10,
+      "question": "Which of the following is a deterministic model?",
+      "options": [
+        "A) Monte Carlo simulation of stock prices",
+        "B) A Markov chain model of weather transitions",
+        "C) Newton's second law F = ma",
+        "D) A random walk model of particle diffusion"
+      ],
+      "correct": "C",
+      "explanation": "F = ma is deterministic because given the same inputs (force and mass), the output (acceleration) is always the same. The other options involve randomness."
+    },
+    {
+      "number": 5,
+      "type": "multiple-choice",
+      "difficulty": "medium",
+      "points": 10,
+      "question": "If a quantity y is proportional to x^n, what does the graph of log(y) vs log(x) look like?",
+      "options": [
+        "A) A curve with increasing slope",
+        "B) A straight line with slope n",
+        "C) A straight line with slope 1/n",
+        "D) An exponential curve"
+      ],
+      "correct": "B",
+      "explanation": "Taking log of y = kx^n gives log(y) = log(k) + n·log(x), which is a linear equation in log-log space with slope n."
+    },
+    {
+      "number": 6,
+      "type": "multiple-choice",
+      "difficulty": "medium",
+      "points": 10,
+      "question": "Which statement about model validation is TRUE?",
+      "options": [
+        "A) A model is valid if it has many parameters",
+        "B) A model should be tested against data that was NOT used to build it",
+        "C) Validation is only needed for stochastic models",
+        "D) A good fit to training data guarantees a valid model"
+      ],
+      "correct": "B",
+      "explanation": "Validation requires testing on independent data (not used in fitting) to check if the model generalizes. Good fit to training data alone can be overfitting."
+    },
+    {
+      "number": 7,
+      "type": "multiple-choice",
+      "difficulty": "medium",
+      "points": 10,
+      "question": "The Buckingham Pi theorem states that if there are n variables and k fundamental dimensions, how many independent dimensionless groups exist?",
+      "options": [
+        "A) n + k",
+        "B) n × k",
+        "C) n - k",
+        "D) k - n"
+      ],
+      "correct": "C",
+      "explanation": "The Buckingham Pi theorem states that a system with n variables involving k fundamental dimensions can be reduced to n - k independent dimensionless groups."
+    },
+    {
+      "number": 8,
+      "type": "multiple-choice",
+      "difficulty": "medium",
+      "points": 10,
+      "question": "What does overfitting mean in the context of curve fitting?",
+      "options": [
+        "A) The model is too simple to capture the trend",
+        "B) The model fits the noise in the data rather than the underlying pattern",
+        "C) The model uses too few parameters",
+        "D) The model has a high bias"
+      ],
+      "correct": "B",
+      "explanation": "Overfitting occurs when a model has too many parameters and starts capturing random noise rather than the true relationship, leading to poor prediction on new data."
+    },
+    {
+      "number": 9,
+      "type": "multiple-choice",
+      "difficulty": "medium",
+      "points": 10,
+      "question": "In optimization, what is a constraint?",
+      "options": [
+        "A) The function being maximized or minimized",
+        "B) A restriction that limits the feasible set of solutions",
+        "C) The gradient of the objective function",
+        "D) The initial guess for the solution"
+      ],
+      "correct": "B",
+      "explanation": "A constraint is a condition (equality or inequality) that limits which solutions are feasible. The objective function (A) is what we optimize subject to these constraints."
+    },
+    {
+      "number": 10,
+      "type": "multiple-choice",
+      "difficulty": "hard",
+      "points": 10,
+      "question": "A population grows according to dP/dt = rP(1 - P/K). What does the parameter K represent?",
+      "options": [
+        "A) The initial population size",
+        "B) The growth rate",
+        "C) The carrying capacity of the environment",
+        "D) The time at which growth stops"
+      ],
+      "correct": "C",
+      "explanation": "In the logistic growth model, K is the carrying capacity -- the maximum sustainable population. As P approaches K, the growth rate approaches zero."
+    },
+    {
+      "number": 11,
+      "type": "problem-solving",
+      "difficulty": "hard",
+      "points": 10,
+      "question": "A biologist measures bacteria count over time:\n\n| Time (hours) | Count |\n|---|---|\n| 0 | 100 |\n| 1 | 220 |\n| 2 | 480 |\n| 3 | 1050 |\n\nAssuming exponential growth N(t) = N₀·e^(rt):\n(a) Use the data at t=0 and t=2 to estimate the growth rate r. Show your calculation steps.\n(b) Predict the count at t=5 using your estimated r.\n(c) Give one reason why this model might fail for large t.",
+      "rubric": "(a) N(0)=100 so N₀=100. N(2)=480, so 480=100·e^(2r) → e^(2r)=4.8 → 2r=ln(4.8)≈1.569 → r≈0.784/hr. [4 points: 2 for setup, 2 for correct r]\n(b) N(5)=100·e^(0.784×5)=100·e^(3.92)≈100×50.4≈5040. [3 points: 2 for formula, 1 for answer]\n(c) Exponential growth ignores resource limits / carrying capacity; real populations level off (logistic growth). [3 points]",
+      "max_points": 10
+    }
+  ]
+}

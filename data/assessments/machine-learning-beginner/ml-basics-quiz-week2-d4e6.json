@@ -1,0 +1,179 @@
+{
+  "id": "ml-basics-quiz-week2-d4e6",
+  "group_id": "machine-learning-beginner",
+  "title": "Biweekly Quiz 1: Machine Learning Basics",
+  "type": "quiz",
+  "covers_weeks": [1, 2],
+  "topics": ["supervised-learning", "regression", "classification", "overfitting", "train-test-split"],
+  "created": "2026-04-05",
+  "time_limit_minutes": 30,
+  "total_points": 110,
+  "format": {
+    "single_choice_count": 10,
+    "single_choice_points_each": 10,
+    "calculation_count": 1,
+    "calculation_points": 10
+  },
+  "frequency": "biweekly",
+  "questions": [
+    {
+      "number": 1,
+      "type": "multiple-choice",
+      "difficulty": "easy",
+      "points": 10,
+      "question": "Which of the following is a supervised learning task?",
+      "options": [
+        "A) Grouping customers into segments based on purchasing behavior",
+        "B) Predicting house prices based on features like area and location",
+        "C) Finding anomalies in network traffic without labels",
+        "D) Reducing the dimensions of a dataset"
+      ],
+      "correct": "B",
+      "explanation": "Supervised learning uses labeled data (input-output pairs) to train a model. Predicting house prices uses labeled examples (features → price). The others are unsupervised tasks."
+    },
+    {
+      "number": 2,
+      "type": "multiple-choice",
+      "difficulty": "easy",
+      "points": 10,
+      "question": "What is the difference between regression and classification?",
+      "options": [
+        "A) Regression predicts categories; classification predicts numbers",
+        "B) Regression predicts continuous values; classification predicts discrete categories",
+        "C) There is no difference",
+        "D) Regression is unsupervised; classification is supervised"
+      ],
+      "correct": "B",
+      "explanation": "Regression outputs a continuous value (e.g., price = $250,000), while classification outputs a discrete category (e.g., spam or not spam)."
+    },
+    {
+      "number": 3,
+      "type": "multiple-choice",
+      "difficulty": "easy",
+      "points": 10,
+      "question": "Why do we split data into training and test sets?",
+      "options": [
+        "A) To make the dataset smaller and faster to process",
+        "B) To evaluate how well the model generalizes to unseen data",
+        "C) To increase the number of features",
+        "D) To remove outliers from the data"
+      ],
+      "correct": "B",
+      "explanation": "The test set simulates unseen data. If we only evaluate on training data, we cannot tell if the model memorized the data (overfitting) or truly learned the pattern."
+    },
+    {
+      "number": 4,
+      "type": "multiple-choice",
+      "difficulty": "easy",
+      "points": 10,
+      "question": "What does 'overfitting' mean?",
+      "options": [
+        "A) The model performs well on both training and test data",
+        "B) The model performs well on training data but poorly on test data",
+        "C) The model performs poorly on both training and test data",
+        "D) The model has too few parameters"
+      ],
+      "correct": "B",
+      "explanation": "Overfitting means the model has learned the noise in the training data rather than the underlying pattern, so it fails to generalize to new data."
+    },
+    {
+      "number": 5,
+      "type": "multiple-choice",
+      "difficulty": "medium",
+      "points": 10,
+      "question": "In linear regression y = wx + b, what does the parameter w represent?",
+      "options": [
+        "A) The y-intercept",
+        "B) The slope (how much y changes per unit change in x)",
+        "C) The prediction error",
+        "D) The learning rate"
+      ],
+      "correct": "B",
+      "explanation": "w is the weight (slope) that determines how much the output y changes for each unit increase in the input x. b is the bias (y-intercept)."
+    },
+    {
+      "number": 6,
+      "type": "multiple-choice",
+      "difficulty": "medium",
+      "points": 10,
+      "question": "Which metric is commonly used to evaluate a regression model?",
+      "options": [
+        "A) Accuracy",
+        "B) Mean Squared Error (MSE)",
+        "C) Precision",
+        "D) F1-score"
+      ],
+      "correct": "B",
+      "explanation": "MSE measures the average squared difference between predictions and actual values. Accuracy, precision, and F1-score are classification metrics."
+    },
+    {
+      "number": 7,
+      "type": "multiple-choice",
+      "difficulty": "medium",
+      "points": 10,
+      "question": "What is a 'feature' in machine learning?",
+      "options": [
+        "A) The output the model predicts",
+        "B) An input variable used to make predictions",
+        "C) The error between prediction and actual value",
+        "D) A type of neural network layer"
+      ],
+      "correct": "B",
+      "explanation": "A feature (also called attribute or predictor) is an input variable that the model uses. For example, in house price prediction, features might include area, number of rooms, and location."
+    },
+    {
+      "number": 8,
+      "type": "multiple-choice",
+      "difficulty": "medium",
+      "points": 10,
+      "question": "A model with high bias and low variance is likely:",
+      "options": [
+        "A) Overfitting the training data",
+        "B) Underfitting the training data",
+        "C) Perfectly fitting the training data",
+        "D) Memorizing the training data"
+      ],
+      "correct": "B",
+      "explanation": "High bias means the model is too simple to capture the underlying pattern (underfitting). High variance would mean overfitting. The goal is a balance (bias-variance tradeoff)."
+    },
+    {
+      "number": 9,
+      "type": "multiple-choice",
+      "difficulty": "medium",
+      "points": 10,
+      "question": "What is the purpose of a validation set (as opposed to the test set)?",
+      "options": [
+        "A) To train the model",
+        "B) To tune hyperparameters and select the best model before final evaluation",
+        "C) To replace the training set when data is limited",
+        "D) To visualize the data"
+      ],
+      "correct": "B",
+      "explanation": "The validation set is used during model development to tune hyperparameters and compare models. The test set is held out for final evaluation only, to avoid information leakage."
+    },
+    {
+      "number": 10,
+      "type": "multiple-choice",
+      "difficulty": "hard",
+      "points": 10,
+      "question": "In k-fold cross-validation with k=5, how many times is each data point used for testing?",
+      "options": [
+        "A) 5 times",
+        "B) 4 times",
+        "C) 1 time",
+        "D) It depends on the dataset size"
+      ],
+      "correct": "C",
+      "explanation": "In 5-fold CV, the data is split into 5 folds. Each fold serves as the test set exactly once, while the other 4 folds are used for training. So every data point is tested exactly 1 time."
+    },
+    {
+      "number": 11,
+      "type": "problem-solving",
+      "difficulty": "hard",
+      "points": 10,
+      "question": "A simple linear regression model y = wx + b is trained on the following data:\n\n| x | y |\n|---|---|\n| 1 | 3 |\n| 2 | 5 |\n| 3 | 7 |\n| 4 | 9 |\n\n(a) Calculate the mean of x (x̄) and the mean of y (ȳ).\n(b) Using the formula w = Σ(xᵢ - x̄)(yᵢ - ȳ) / Σ(xᵢ - x̄)², compute the slope w. Show your work.\n(c) Compute the intercept b = ȳ - w·x̄.\n(d) Predict y when x = 6.",
+      "rubric": "(a) x̄ = (1+2+3+4)/4 = 2.5, ȳ = (3+5+7+9)/4 = 6.0. [2 points]\n(b) Numerator: (-1.5)(-3) + (-0.5)(-1) + (0.5)(1) + (1.5)(3) = 4.5 + 0.5 + 0.5 + 4.5 = 10. Denominator: (-1.5)² + (-0.5)² + (0.5)² + (1.5)² = 2.25 + 0.25 + 0.25 + 2.25 = 5. w = 10/5 = 2. [4 points: 2 for numerator, 1 for denominator, 1 for answer]\n(c) b = 6.0 - 2×2.5 = 1.0. [2 points]\n(d) y = 2(6) + 1 = 13. [2 points]",
+      "max_points": 10
+    }
+  ]
+}

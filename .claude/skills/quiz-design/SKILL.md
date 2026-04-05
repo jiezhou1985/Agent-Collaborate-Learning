@@ -22,16 +22,36 @@ description: Use when a user wants to generate quizzes, tests, or practice probl
 
 Ensure `data/assessments/{group-id}/` exists before writing.
 
+## Standard Biweekly Quiz Format
+
+Groups that meet weekly should have a quiz **every 2 weeks**. The standard format is:
+
+- **10 single-choice questions** (A, B, C, D) -- 10 points each = **100 points**
+- **1 harder calculation/problem-solving question** with work shown -- **10 points**
+- **Total: 110 points**
+- **Time limit: 30 minutes**
+- Each member completes the quiz individually and submits answers online
+- The agent returns the score immediately upon submission
+
+### Difficulty distribution for the 10 single-choice questions
+- Questions 1-4: **easy** (recall, definitions)
+- Questions 5-9: **medium** (application, comparison)
+- Question 10: **hard** (analysis, multi-step reasoning)
+- Question 11 (calculation): **hard** (requires showing work)
+
+### Auto-generation for new groups
+When a new group is created, automatically generate the first biweekly quiz (covering weeks 1-2 topics) using materials from the group's catalog. Subsequent quizzes are generated on request or as part of the weekly check-in workflow.
+
 ## Assessment Generation Flow
 
-1. Read the group's learning plan to identify target week(s) and their objectives.
-2. Ask for:
-   - **Scope**: which week(s) or topic(s) to cover?
-   - **Type**: quiz (5-10 questions), test (15-30 questions), or practice set (open-ended problems)
-   - **Question types**: multiple-choice, short-answer, true/false, problem-solving, essay -- or a mix
-   - **Difficulty distribution**: e.g., 40% easy, 40% medium, 20% hard
-   - **Time limit** (optional): suggested completion time in minutes
-3. Generate questions aligned to the plan's objectives for those weeks.
+1. Read the group's learning plan (if exists) or materials catalog to identify target topics.
+2. Ask for (or use defaults):
+   - **Scope**: which week(s) or topic(s) to cover? (default: next 2 weeks)
+   - **Type**: quiz (standard biweekly), test (15-30 questions), or practice set (open-ended problems)
+   - **Question types**: default biweekly quiz uses 10 single-choice + 1 calculation; other formats can mix MC, short-answer, true/false, problem-solving, essay
+   - **Difficulty distribution**: default as above (4 easy, 5 medium, 1 hard SC + 1 hard calculation)
+   - **Time limit**: default 30 minutes for biweekly quiz
+3. Generate questions aligned to the plan's objectives or material topics.
 4. Save the assessment JSON.
 
 ## Assessment JSON Structure
@@ -126,6 +146,38 @@ When a member submits answers:
    - **Overall**: encouraging summary with actionable next steps
 
 ## Grading Output Format
+
+### Standard biweekly quiz (110 points)
+
+```
+## Results: {Member Name} -- {Assessment Title}
+
+Score: 90/110 (81.8%)
+
+Single-choice: 80/100 (8 of 10 correct)
+Calculation:   10/10
+
+| # | Type | Difficulty | Points | Result |
+|---|------|------------|--------|--------|
+| 1 | MC   | easy       | 10/10  | Correct |
+| 2 | MC   | easy       | 10/10  | Correct |
+| 3 | MC   | easy       | 10/10  | Correct |
+| 4 | MC   | easy       | 0/10   | Wrong (correct: B) |
+| 5 | MC   | medium     | 10/10  | Correct |
+| 6 | MC   | medium     | 10/10  | Correct |
+| 7 | MC   | medium     | 10/10  | Correct |
+| 8 | MC   | medium     | 0/10   | Wrong (correct: A) |
+| 9 | MC   | medium     | 10/10  | Correct |
+| 10| MC   | hard       | 10/10  | Correct |
+| 11| Calc | hard       | 10/10  | Full marks |
+
+### Feedback
+- Strong: Good understanding of fundamentals (Q1-3, Q5-7)
+- Review needed: Topics covered in Q4 and Q8 -- revisit [specific material]
+- Overall: Solid performance. Focus on [weak topic] before the next quiz.
+```
+
+### Other assessment formats
 
 ```
 ## Results: {Member Name} -- {Assessment Title}

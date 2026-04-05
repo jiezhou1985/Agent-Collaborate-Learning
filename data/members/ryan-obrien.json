@@ -1,16 +1,17 @@
 {
   "id": "ryan-obrien",
   "name": "Ryan O'Brien",
-  "interests": ["astrophysics", "general-relativity"],
-  "classes": ["ASTR101"],
+  "interests": ["astrophysics", "general-relativity", "thermodynamics"],
+  "classes": ["ASTR101", "PHYS150"],
   "levels": {
     "astrophysics": "beginner",
-    "general-relativity": "beginner"
+    "general-relativity": "beginner",
+    "thermodynamics": "beginner"
   },
   "availability": {
     "hours_per_week": 4,
     "preferred_times": ["evenings", "weekends"]
   },
-  "groups": ["astrophysics-relativity-beginner"],
+  "groups": ["astrophysics-relativity-beginner", "thermo-statistical-mechanics-beginner"],
   "registered": "2026-04-05"
 }

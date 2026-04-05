@@ -1,16 +1,17 @@
 {
   "id": "dmitri-volkov",
   "name": "Dmitri Volkov",
-  "interests": ["statistical-mechanics", "computational-physics"],
-  "classes": ["PHYS410"],
+  "interests": ["statistical-mechanics", "computational-physics", "quantum-mechanics"],
+  "classes": ["PHYS410", "PHYS301"],
   "levels": {
     "statistical-mechanics": "advanced",
-    "computational-physics": "advanced"
+    "computational-physics": "advanced",
+    "quantum-mechanics": "intermediate"
   },
   "availability": {
     "hours_per_week": 6,
     "preferred_times": ["evenings", "weekends"]
   },
-  "groups": ["thermo-statistical-mechanics-advanced"],
+  "groups": ["thermo-statistical-mechanics-advanced", "quantum-particle-physics-intermediate"],
   "registered": "2026-04-05"
 }
