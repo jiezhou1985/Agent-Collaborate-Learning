@@ -1,0 +1,14 @@
+[
+  {
+    "id": "halzen-martin-quarks-leptons",
+    "title": "Quarks and Leptons -- Halzen & Martin",
+    "type": "book",
+    "url": "https://www.amazon.com/Quarks-Leptons-Introductory-Particle-Physics/dp/0471887412",
+    "contributor": "system",
+    "tags": ["particle-physics", "standard-model", "phenomenology"],
+    "difficulty": "advanced",
+    "added": "2026-04-02",
+    "status": "active",
+    "file": "halzen-martin-quarks-leptons.md"
+  }
+]

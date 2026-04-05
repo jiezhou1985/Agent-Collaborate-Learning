@@ -210,11 +210,24 @@ The project comes pre-populated with sample data for a physics learning communit
 | Data | Count | Details |
 |---|---|---|
 | Personas | 9 | Physics students with varied interests and levels |
-| Groups | 3 | Quantum & Particle Physics, Astrophysics & Relativity, Thermodynamics & Statistical Mechanics |
-| Materials | 20 | Curated textbooks across all three groups |
+| Groups | 8 | Level-specific groups across 3 topics (see table below) |
+| Materials | 20 | Curated textbooks, filtered by difficulty into each level group |
 | Learning plans | 0 | Ready to create |
 | Assessments | 0 | Ready to generate |
 | Progress records | 0 | Ready to track |
+
+### Available Groups
+
+| # | Group | Topic | Level | Materials | Members |
+|---|---|---|---|---|---|
+| 1 | Quantum & Particle Physics (Beginner) | Quantum Mechanics | Beginner | 2 books | 2 |
+| 2 | Quantum & Particle Physics (Intermediate) | Quantum Mechanics | Intermediate | 4 books | 2 |
+| 3 | Quantum & Particle Physics (Advanced) | Quantum Mechanics | Advanced | 1 book | 0 |
+| 4 | Astrophysics & General Relativity (Beginner) | General Relativity | Beginner | 2 books | 1 |
+| 5 | Astrophysics & General Relativity (Intermediate) | General Relativity | Intermediate | 4 books | 1 |
+| 6 | Astrophysics & General Relativity (Advanced) | General Relativity | Advanced | 1 book | 0 |
+| 7 | Thermodynamics & Statistical Mechanics (Beginner) | Thermodynamics | Beginner | 4 books | 2 |
+| 8 | Thermodynamics & Statistical Mechanics (Advanced) | Thermodynamics | Advanced | 2 books | 0 |
 
 ---
 

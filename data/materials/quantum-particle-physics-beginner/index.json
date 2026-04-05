@@ -1,0 +1,26 @@
+[
+  {
+    "id": "feynman-lectures-vol3",
+    "title": "The Feynman Lectures on Physics, Vol. III -- Feynman",
+    "type": "book",
+    "url": "https://www.feynmanlectures.caltech.edu/III_toc.html",
+    "contributor": "system",
+    "tags": ["quantum-mechanics", "foundational", "intuition"],
+    "difficulty": "beginner",
+    "added": "2026-04-02",
+    "status": "active",
+    "file": "feynman-lectures-vol3.md"
+  },
+  {
+    "id": "zettili-quantum-mechanics",
+    "title": "Quantum Mechanics: Concepts and Applications -- Zettili",
+    "type": "book",
+    "url": "https://www.amazon.com/Quantum-Mechanics-Concepts-Applications-Zettili/dp/0470026782",
+    "contributor": "system",
+    "tags": ["quantum-mechanics", "worked-examples", "undergraduate"],
+    "difficulty": "beginner",
+    "added": "2026-04-02",
+    "status": "active",
+    "file": "zettili-quantum-mechanics.md"
+  }
+]

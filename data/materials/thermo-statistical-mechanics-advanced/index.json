@@ -1,0 +1,26 @@
+[
+  {
+    "id": "pathria-beale-statistical-mechanics",
+    "title": "Statistical Mechanics (4th Ed.) -- Pathria & Beale",
+    "type": "book",
+    "url": "https://www.amazon.com/Statistical-Mechanics-R-K-Pathria/dp/0123821886",
+    "contributor": "system",
+    "tags": ["statistical-mechanics", "ensemble-theory", "graduate-level"],
+    "difficulty": "advanced",
+    "added": "2026-04-02",
+    "status": "active",
+    "file": "pathria-beale-statistical-mechanics.md"
+  },
+  {
+    "id": "landau-lifshitz-statistical-physics",
+    "title": "Statistical Physics, Part 1 (Course of Theoretical Physics, Vol. 5) -- Landau & Lifshitz",
+    "type": "book",
+    "url": "https://www.amazon.com/Statistical-Physics-Part-Course-Theoretical/dp/0750633727",
+    "contributor": "system",
+    "tags": ["statistical-mechanics", "thermodynamics", "theoretical", "classic"],
+    "difficulty": "advanced",
+    "added": "2026-04-02",
+    "status": "active",
+    "file": "landau-lifshitz-statistical-physics.md"
+  }
+]

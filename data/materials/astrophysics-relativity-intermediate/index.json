@@ -1,0 +1,50 @@
+[
+  {
+    "id": "carroll-spacetime-geometry",
+    "title": "Spacetime and Geometry: An Introduction to General Relativity -- Sean Carroll",
+    "type": "book",
+    "url": "https://www.amazon.com/Spacetime-Geometry-Introduction-General-Relativity/dp/1108488390",
+    "contributor": "system",
+    "tags": ["general-relativity", "differential-geometry", "foundational"],
+    "difficulty": "intermediate",
+    "added": "2026-04-02",
+    "status": "active",
+    "file": "carroll-spacetime-geometry.md"
+  },
+  {
+    "id": "zee-einstein-gravity-nutshell",
+    "title": "Einstein Gravity in a Nutshell -- Anthony Zee",
+    "type": "book",
+    "url": "https://www.amazon.com/Einstein-Gravity-Nutshell-Anthony-Zee/dp/069114558X",
+    "contributor": "system",
+    "tags": ["general-relativity", "mathematical-physics", "spiral-approach"],
+    "difficulty": "intermediate",
+    "added": "2026-04-02",
+    "status": "active",
+    "file": "zee-einstein-gravity-nutshell.md"
+  },
+  {
+    "id": "carroll-ostlie-modern-astrophysics",
+    "title": "An Introduction to Modern Astrophysics (2nd Ed.) -- Carroll & Ostlie",
+    "type": "book",
+    "url": "https://www.amazon.com/Introduction-Modern-Astrophysics-Bradley-Carroll/dp/1108422160",
+    "contributor": "system",
+    "tags": ["astrophysics", "foundational", "comprehensive"],
+    "difficulty": "intermediate",
+    "added": "2026-04-02",
+    "status": "active",
+    "file": "carroll-ostlie-modern-astrophysics.md"
+  },
+  {
+    "id": "maoz-astrophysics-nutshell",
+    "title": "Astrophysics in a Nutshell (2nd Ed.) -- Dan Maoz",
+    "type": "book",
+    "url": "https://www.amazon.com/Astrophysics-Nutshell-Second-Dan-Maoz/dp/0691164797",
+    "contributor": "system",
+    "tags": ["astrophysics", "concise", "undergraduate"],
+    "difficulty": "intermediate",
+    "added": "2026-04-02",
+    "status": "active",
+    "file": "maoz-astrophysics-nutshell.md"
+  }
+]

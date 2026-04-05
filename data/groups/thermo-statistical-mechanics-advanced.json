@@ -1,0 +1,10 @@
+{
+  "id": "thermo-statistical-mechanics-advanced",
+  "name": "Thermodynamics & Statistical Mechanics (Advanced)",
+  "interest": "thermodynamics",
+  "related_interests": ["statistical-mechanics", "computational-physics"],
+  "level": "advanced",
+  "members": [],
+  "created": "2026-04-02",
+  "status": "active"
+}

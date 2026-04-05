@@ -1,0 +1,14 @@
+[
+  {
+    "id": "misner-thorne-wheeler-gravitation",
+    "title": "Gravitation -- Misner, Thorne & Wheeler",
+    "type": "book",
+    "url": "https://www.amazon.com/Gravitation-Charles-W-Misner/dp/0691177791",
+    "contributor": "system",
+    "tags": ["general-relativity", "graduate-level", "comprehensive", "classic"],
+    "difficulty": "advanced",
+    "added": "2026-04-02",
+    "status": "active",
+    "file": "misner-thorne-wheeler-gravitation.md"
+  }
+]

@@ -72,60 +72,73 @@ When a new persona decides to join, match and promote them:
 
 ### Step 1: Score all groups
 1. Read all existing group JSONs from `data/groups/`.
-2. Collect the persona's `interests` list from `data/personas/{id}.json`.
+2. Collect the persona's `interests` list and `levels` map from `data/personas/{id}.json`.
 3. For each group, compute an **interest overlap score**:
    - +2 for each match against the group's `interest` (primary topic)
    - +1 for each match against the group's `related_interests`
-4. Rank groups by overlap score (highest first).
+4. **Level filter**: Among groups with score >= 1, prefer the group whose `level` matches the persona's self-assessed level for the matching interest. If no level is specified, default to **beginner**.
+5. Rank groups by overlap score (highest first), then by level match.
 
-### Step 2: Assign to ALL matching groups
-5. Collect **every group with score >= 1** (not just the top one). A person can join multiple groups.
-6. Present the matches to the user for confirmation:
-   - Show each matched group, its score, and the overlapping interests
-   - The user may opt out of specific groups if they choose
+### Step 2: Assign to matching groups (level-appropriate)
+6. For each matching interest, select the group at the persona's level for that topic. A person can join multiple groups across different topics.
+7. Present the matches to the user for confirmation:
+   - Show each matched group, its level, score, and the overlapping interests
+   - The user may opt out of specific groups or choose a different level if they prefer
 
 ### Step 3: Promote persona to member
-7. **If at least one matching group exists**:
+8. **If at least one matching group exists**:
    - Update the persona's `groups` array with all confirmed group IDs.
    - Move the file: `data/personas/{id}.json` -> `data/members/{id}.json`
    - Append the member's ID to each group's `members` array in `data/groups/`.
-   - Announce: "{Name} has joined {N} group(s): {group names}."
-8. **If no matching group exists** (all scores = 0):
-   - Create a new group under `data/groups/` using the persona's primary interest.
+   - Announce: "{Name} has joined {N} group(s): {group names with levels}."
+9. **If the topic matches but no group exists at the persona's level**:
+   - Create a new level-specific group under `data/groups/` (e.g., `quantum-particle-physics-advanced`).
+   - Set up a corresponding materials directory at `data/materials/{group-id}/` with an empty `index.json`.
    - Set the persona as the first member.
-   - Set group `interest` to their top interest, `related_interests` from remaining interests.
    - Move the file to `data/members/`.
-   - Announce: "No existing group matched. Created new group: {Group Name}. {Name} is the founding member."
+   - Announce: "Created new group: {Group Name} ({Level}). {Name} is the founding member."
+10. **If the topic is fundamentally new** (no existing group covers it -- not even as a related interest):
+    - Confirm the topic is genuinely different from all existing groups (not a subtopic of an existing one).
+    - Create a new group at the persona's level under `data/groups/`.
+    - Set up a corresponding materials directory with an empty `index.json`.
+    - Set the persona as the first member with `related_interests` from their other interests.
+    - Move the file to `data/members/`.
+    - Announce: "No existing group matched. Created new group: {Group Name} ({Level}). {Name} is the founding member."
 
-### Group JSON Schema (with related_interests)
+### Group JSON Schema (level-specific groups)
+
+Each group targets a **single level**. The same topic may have multiple groups at different levels (beginner, intermediate, advanced). Group IDs include the level suffix (e.g., `quantum-particle-physics-intermediate`).
 
 ```json
 {
-  "id": "quantum-particle-physics",
-  "name": "Quantum & Particle Physics",
+  "id": "quantum-particle-physics-intermediate",
+  "name": "Quantum & Particle Physics (Intermediate)",
   "interest": "quantum-mechanics",
   "related_interests": ["particle-physics", "nuclear-physics", "optics"],
-  "level_range": ["beginner", "intermediate", "advanced"],
-  "members": ["maria-chen", "priya-sharma", "sofia-petrov", "lily-tanaka"],
+  "level": "intermediate",
+  "members": ["maria-chen", "sofia-petrov"],
   "created": "2026-04-02",
   "status": "active"
 }
 ```
 
-## Interest Matching Algorithm
+Materials in each group's directory (`data/materials/{group-id}/`) are curated to match the group's level.
+
+## Interest & Level Matching Algorithm
 
 When matching members, prioritize in this order:
 
 1. **Shared interest** (exact topic match) -- **required**
-2. **Ability proximity** -- prefer grouping similar levels, but always allow mixed levels (beginners learn from intermediates, intermediates solidify by teaching). Never gate on ability.
+2. **Level match** -- assign to the group whose `level` matches the persona's self-assessed level for that interest. If no level is specified, default to **beginner**.
 3. **Schedule overlap** -- prefer compatible availability windows
 4. **Class overlap** -- bonus if members share a current class (enables "extension" learning plans)
 
 To find matches:
 1. Read all persona JSON files from `data/personas/`
 2. Filter by shared interest with the target member or topic
-3. Rank by the criteria above
-4. Present top matches as a table
+3. For each matching interest, use the persona's self-assessed level (or "beginner" if not specified) to select the correct level-specific group
+4. Rank by the criteria above
+5. Present top matches as a table
 
 ## Group Creation Flow
 
@@ -136,10 +149,11 @@ To find matches:
 
 ```json
 {
-  "id": "ml-beginners-spring26",
-  "name": "ML Beginners Spring 2026",
+  "id": "ml-beginner",
+  "name": "Machine Learning (Beginner)",
   "interest": "machine-learning",
-  "level_range": ["beginner", "intermediate"],
+  "related_interests": [],
+  "level": "beginner",
   "members": ["jane-doe", "john-smith"],
   "created": "2026-04-02",
   "status": "active"
@@ -180,15 +194,15 @@ When a member wants to quit one or more groups:
 ### Example
 
 ```
-Alex wants to quit "thermo-statistical-mechanics":
-1. Remove "alex-rivera" from thermo-statistical-mechanics.json members
-2. Remove "thermo-statistical-mechanics" from alex-rivera.json groups
-3. Alex still has "astrophysics-relativity" -> stays in data/members/
--> "Alex Rivera has left Thermo & Statistical Mechanics. Still active in: Astrophysics & General Relativity."
+Alex wants to quit "thermo-statistical-mechanics-beginner":
+1. Remove "alex-rivera" from thermo-statistical-mechanics-beginner.json members
+2. Remove "thermo-statistical-mechanics-beginner" from alex-rivera.json groups
+3. Alex still has "astrophysics-relativity-beginner" -> stays in data/members/
+-> "Alex Rivera has left Thermo & Statistical Mechanics (Beginner). Still active in: Astrophysics & General Relativity (Beginner)."
 
-Alex then quits "astrophysics-relativity":
-1. Remove "alex-rivera" from astrophysics-relativity.json members
-2. Remove "astrophysics-relativity" from alex-rivera.json groups
+Alex then quits "astrophysics-relativity-beginner":
+1. Remove "alex-rivera" from astrophysics-relativity-beginner.json members
+2. Remove "astrophysics-relativity-beginner" from alex-rivera.json groups
 3. Alex has 0 groups -> move alex-rivera.json to data/personas/
 -> "Alex Rivera has left all groups and has been moved back to personas."
 ```
@@ -200,7 +214,7 @@ Alex then quits "astrophysics-relativity":
 | **Add member** | Verify member exists, append to group's `members` array, update member's `groups` array |
 | **Remove member / Quit** | Follow the **Quit Flow** above -- remove from group(s), demote to persona if no groups left |
 | **Deactivate group** | Set `status: "inactive"` in group JSON; run Quit Flow for all remaining members |
-| **List groups** | Read all group JSONs, present as table: Name, Interest, Members, Status |
+| **List groups** | Read all group JSONs, present as table: Name, Interest, Level, Members, Status |
 | **List members** | Read all member JSONs, present as table: Name, Interests, Levels, Groups |
 | **List personas** | Read all persona JSONs, present as table: Name, Interests, Status (unassigned) |
 

@@ -1,0 +1,10 @@
+{
+  "id": "quantum-particle-physics-intermediate",
+  "name": "Quantum & Particle Physics (Intermediate)",
+  "interest": "quantum-mechanics",
+  "related_interests": ["particle-physics", "nuclear-physics", "optics"],
+  "level": "intermediate",
+  "members": ["maria-chen", "sofia-petrov"],
+  "created": "2026-04-02",
+  "status": "active"
+}

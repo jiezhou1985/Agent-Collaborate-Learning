@@ -1,0 +1,10 @@
+{
+  "id": "astrophysics-relativity-advanced",
+  "name": "Astrophysics & General Relativity (Advanced)",
+  "interest": "general-relativity",
+  "related_interests": ["astrophysics", "mathematical-physics", "classical-mechanics"],
+  "level": "advanced",
+  "members": [],
+  "created": "2026-04-02",
+  "status": "active"
+}

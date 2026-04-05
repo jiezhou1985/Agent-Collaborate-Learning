@@ -1,0 +1,26 @@
+[
+  {
+    "id": "schutz-first-course-gr",
+    "title": "A First Course in General Relativity (3rd Ed.) -- Bernard Schutz",
+    "type": "book",
+    "url": "https://www.amazon.com/First-Course-General-Relativity/dp/0521887054",
+    "contributor": "system",
+    "tags": ["general-relativity", "special-relativity", "undergraduate"],
+    "difficulty": "beginner",
+    "added": "2026-04-02",
+    "status": "active",
+    "file": "schutz-first-course-gr.md"
+  },
+  {
+    "id": "hartle-gravity",
+    "title": "Gravity: An Introduction to Einstein's General Relativity -- James Hartle",
+    "type": "book",
+    "url": "https://www.amazon.com/Gravity-Introduction-Einsteins-General-Relativity/dp/1316517543",
+    "contributor": "system",
+    "tags": ["general-relativity", "beginner-friendly", "minimal-math"],
+    "difficulty": "beginner",
+    "added": "2026-04-02",
+    "status": "active",
+    "file": "hartle-gravity.md"
+  }
+]

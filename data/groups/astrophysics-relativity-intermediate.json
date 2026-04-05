@@ -1,0 +1,10 @@
+{
+  "id": "astrophysics-relativity-intermediate",
+  "name": "Astrophysics & General Relativity (Intermediate)",
+  "interest": "general-relativity",
+  "related_interests": ["astrophysics", "mathematical-physics", "classical-mechanics"],
+  "level": "intermediate",
+  "members": ["omar-hassan"],
+  "created": "2026-04-02",
+  "status": "active"
+}

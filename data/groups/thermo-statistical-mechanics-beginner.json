@@ -1,9 +1,9 @@
 {
-  "id": "thermo-statistical-mechanics",
-  "name": "Thermodynamics & Statistical Mechanics",
+  "id": "thermo-statistical-mechanics-beginner",
+  "name": "Thermodynamics & Statistical Mechanics (Beginner)",
   "interest": "thermodynamics",
   "related_interests": ["statistical-mechanics", "computational-physics"],
-  "level_range": ["beginner", "intermediate"],
+  "level": "beginner",
   "members": ["james-okafor", "david-kim"],
   "created": "2026-04-02",
   "status": "active"

@@ -1,0 +1,50 @@
+[
+  {
+    "id": "schroeder-thermal-physics",
+    "title": "An Introduction to Thermal Physics -- Daniel Schroeder",
+    "type": "book",
+    "url": "https://www.amazon.com/Introduction-Thermal-Physics-Daniel-Schroeder/dp/0201380277",
+    "contributor": "system",
+    "tags": ["thermodynamics", "statistical-mechanics", "undergraduate", "foundational"],
+    "difficulty": "beginner",
+    "added": "2026-04-02",
+    "status": "active",
+    "file": "schroeder-thermal-physics.md"
+  },
+  {
+    "id": "kittel-kroemer-thermal-physics",
+    "title": "Thermal Physics (2nd Ed.) -- Kittel & Kroemer",
+    "type": "book",
+    "url": "https://www.amazon.com/Thermal-Physics-2nd-Charles-Kittel/dp/0716710889",
+    "contributor": "system",
+    "tags": ["statistical-mechanics", "thermodynamics", "stat-first-approach"],
+    "difficulty": "beginner",
+    "added": "2026-04-02",
+    "status": "active",
+    "file": "kittel-kroemer-thermal-physics.md"
+  },
+  {
+    "id": "blundell-concepts-thermal-physics",
+    "title": "Concepts in Thermal Physics (2nd Ed.) -- Blundell & Blundell",
+    "type": "book",
+    "url": "https://www.amazon.com/Concepts-Thermal-Physics-Stephen-Blundell/dp/0199562105",
+    "contributor": "system",
+    "tags": ["thermodynamics", "statistical-mechanics", "modern", "undergraduate"],
+    "difficulty": "beginner",
+    "added": "2026-04-02",
+    "status": "active",
+    "file": "blundell-concepts-thermal-physics.md"
+  },
+  {
+    "id": "stowe-intro-thermo-statmech",
+    "title": "Introduction to Thermodynamics and Statistical Mechanics -- Keith Stowe",
+    "type": "book",
+    "url": "https://www.amazon.com/Introduction-Thermodynamics-Statistical-Mechanics/dp/1107694922",
+    "contributor": "system",
+    "tags": ["thermodynamics", "statistical-mechanics", "unified-approach"],
+    "difficulty": "beginner",
+    "added": "2026-04-02",
+    "status": "active",
+    "file": "stowe-intro-thermo-statmech.md"
+  }
+]

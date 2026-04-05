@@ -1,0 +1,50 @@
+[
+  {
+    "id": "griffiths-quantum-mechanics",
+    "title": "Introduction to Quantum Mechanics (3rd Ed.) -- Griffiths & Schroeter",
+    "type": "book",
+    "url": "https://www.amazon.com/Introduction-Quantum-Mechanics-David-Griffiths/dp/1107189632",
+    "contributor": "system",
+    "tags": ["quantum-mechanics", "undergraduate", "foundational"],
+    "difficulty": "intermediate",
+    "added": "2026-04-02",
+    "status": "active",
+    "file": "griffiths-quantum-mechanics.md"
+  },
+  {
+    "id": "cohen-tannoudji-quantum-vol1",
+    "title": "Quantum Mechanics Vol. 1 -- Cohen-Tannoudji, Diu & Laloë",
+    "type": "book",
+    "url": "https://www.amazon.com/Quantum-Mechanics-1-Claude-Cohen-Tannoudji/dp/047116433X",
+    "contributor": "system",
+    "tags": ["quantum-mechanics", "mathematical-rigor", "foundational"],
+    "difficulty": "intermediate",
+    "added": "2026-04-02",
+    "status": "active",
+    "file": "cohen-tannoudji-quantum-vol1.md"
+  },
+  {
+    "id": "shankar-quantum-mechanics",
+    "title": "Principles of Quantum Mechanics (2nd Ed.) -- Shankar",
+    "type": "book",
+    "url": "https://www.amazon.com/Principles-Quantum-Mechanics-2nd-Shankar/dp/0306447908",
+    "contributor": "system",
+    "tags": ["quantum-mechanics", "mathematical-physics", "foundational"],
+    "difficulty": "intermediate",
+    "added": "2026-04-02",
+    "status": "active",
+    "file": "shankar-quantum-mechanics.md"
+  },
+  {
+    "id": "griffiths-elementary-particles",
+    "title": "Introduction to Elementary Particles (2nd Ed.) -- Griffiths",
+    "type": "book",
+    "url": "https://www.amazon.com/Introduction-Elementary-Particles-David-Griffiths/dp/3527406018",
+    "contributor": "system",
+    "tags": ["particle-physics", "standard-model", "undergraduate"],
+    "difficulty": "intermediate",
+    "added": "2026-04-02",
+    "status": "active",
+    "file": "griffiths-elementary-particles.md"
+  }
+]

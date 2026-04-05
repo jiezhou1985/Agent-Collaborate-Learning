@@ -1,0 +1,10 @@
+{
+  "id": "quantum-particle-physics-beginner",
+  "name": "Quantum & Particle Physics (Beginner)",
+  "interest": "quantum-mechanics",
+  "related_interests": ["particle-physics", "nuclear-physics", "optics"],
+  "level": "beginner",
+  "members": ["priya-sharma", "lily-tanaka"],
+  "created": "2026-04-02",
+  "status": "active"
+}
