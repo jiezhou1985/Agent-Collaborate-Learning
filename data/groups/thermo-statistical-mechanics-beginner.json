@@ -5,6 +5,13 @@
   "related_interests": ["statistical-mechanics", "computational-physics"],
   "level": "beginner",
   "members": ["james-okafor", "david-kim"],
+  "schedule": {
+    "day": "Saturday",
+    "time": "14:00",
+    "duration_minutes": 60,
+    "mode": "online",
+    "note": "Common slot based on members' weekend availability"
+  },
   "created": "2026-04-02",
   "status": "active"
 }

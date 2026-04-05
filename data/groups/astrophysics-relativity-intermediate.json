@@ -5,6 +5,13 @@
   "related_interests": ["astrophysics", "mathematical-physics", "classical-mechanics"],
   "level": "intermediate",
   "members": ["omar-hassan"],
+  "schedule": {
+    "day": "Thursday",
+    "time": "16:00",
+    "duration_minutes": 90,
+    "mode": "online",
+    "note": "Based on member's afternoon/evening availability; will re-negotiate when more members join"
+  },
   "created": "2026-04-02",
   "status": "active"
 }

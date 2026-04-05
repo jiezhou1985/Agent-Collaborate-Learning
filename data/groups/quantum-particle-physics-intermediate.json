@@ -5,6 +5,13 @@
   "related_interests": ["particle-physics", "nuclear-physics", "optics"],
   "level": "intermediate",
   "members": ["maria-chen", "sofia-petrov"],
+  "schedule": {
+    "day": "Wednesday",
+    "time": "19:00",
+    "duration_minutes": 90,
+    "mode": "online",
+    "note": "Common slot based on members' evening availability"
+  },
   "created": "2026-04-02",
   "status": "active"
 }

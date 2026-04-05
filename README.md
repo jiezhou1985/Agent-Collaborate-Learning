@@ -224,13 +224,13 @@ Every group targets a **single level** (beginner, intermediate, or advanced). Th
 
 #### Viewing available groups
 
-Ask the agent to list groups. It will show a table like this:
+Ask the agent to list groups. It will show a table including the **meeting schedule**:
 
-| # | Group | Topic | Level | Materials | Members |
+| # | Group | Level | Meeting Schedule | Materials | Members |
 |---|---|---|---|---|---|
-| 1 | Quantum & Particle Physics (Beginner) | Quantum Mechanics | Beginner | 2 books | 2 |
-| 2 | Quantum & Particle Physics (Intermediate) | Quantum Mechanics | Intermediate | 4 books | 2 |
-| 3 | Astrophysics & General Relativity (Beginner) | General Relativity | Beginner | 2 books | 1 |
+| 1 | Quantum & Particle Physics (Beginner) | Beginner | Sat 10:00 AM (online) | 2 books | 2 |
+| 2 | Quantum & Particle Physics (Intermediate) | Intermediate | Wed 7:00 PM (online) | 4 books | 2 |
+| 3 | Astrophysics & General Relativity (Beginner) | Beginner | Sun 6:00 PM (online) | 2 books | 1 |
 | ... | ... | ... | ... | ... | ... |
 
 #### Auto-matching
@@ -241,12 +241,25 @@ The agent scores groups based on your interests:
 - Groups with score >= 1 are shown as matches
 - Your self-assessed level determines which level-group you're placed in
 
+#### Meeting schedules
+
+Every group has a **regular meeting time** computed from all members' availability. When the agent shows you matched groups, it includes the meeting day, time, and mode (online/in-person):
+
+- If your availability fits the group's schedule, you're good to go.
+- If there's a conflict, the agent flags it and offers to **re-negotiate** the meeting time with the group after you join.
+- When you join or leave, the schedule is automatically re-evaluated to accommodate the updated membership.
+
+You can also ask to change the schedule at any time:
+
+> "Can we move the quantum beginner meeting to Sunday afternoon?"
+
 #### Joining
 
 When you confirm a match, the agent:
 1. Adds the group ID to your `groups` array
 2. Moves your file from `data/personas/` to `data/members/`
 3. Adds your ID to the group's `members` array
+4. Re-checks the meeting schedule to accommodate your availability
 
 You can join **multiple groups** across different topics.
 
@@ -512,6 +525,13 @@ Reports contain five sections:
   "related_interests": ["particle-physics", "nuclear-physics", "optics"],
   "level": "beginner",
   "members": ["priya-sharma", "lily-tanaka"],
+  "schedule": {
+    "day": "Saturday",
+    "time": "10:00",
+    "duration_minutes": 60,
+    "mode": "online",
+    "note": "Common slot based on members' weekend availability"
+  },
   "created": "2026-04-02",
   "status": "active"
 }
@@ -521,6 +541,7 @@ Key fields:
 - `interest` -- the group's primary topic (used for matching)
 - `related_interests` -- secondary topics (also used for matching, at lower weight)
 - `level` -- beginner, intermediate, or advanced (determines material difficulty)
+- `schedule` -- the group's regular meeting time, computed from members' availability (`null` if no members yet)
 - `status` -- "active" or "inactive"
 
 ---
@@ -579,6 +600,9 @@ The agent responds to natural language. No special syntax, commands, or formatti
 | Change level | "Actually, I think I'm more intermediate in quantum mechanics. Can I switch to the intermediate group?" |
 | Propose a new topic | "I don't see anything on electrodynamics. Can we start a group for that?" |
 | Leave a group | "I want to leave the thermodynamics group." |
+| Check meeting schedule | "When does the quantum beginner group meet?" |
+| Change meeting time | "Can we move the quantum beginner meeting to Sunday afternoon?" |
+| Switch to in-person | "Let's make the astrophysics group meetings in-person." |
 
 ### Collecting & Finding Materials
 
@@ -761,16 +785,16 @@ The project ships with sample data for a physics learning community, ready for i
 
 ### Groups (8 level-specific groups)
 
-| # | Group | Level | Materials | Members |
-|---|---|---|---|---|
-| 1 | Quantum & Particle Physics (Beginner) | Beginner | 2 books | 2 |
-| 2 | Quantum & Particle Physics (Intermediate) | Intermediate | 4 books | 2 |
-| 3 | Quantum & Particle Physics (Advanced) | Advanced | 1 book | 0 |
-| 4 | Astrophysics & General Relativity (Beginner) | Beginner | 2 books | 1 |
-| 5 | Astrophysics & General Relativity (Intermediate) | Intermediate | 4 books | 1 |
-| 6 | Astrophysics & General Relativity (Advanced) | Advanced | 1 book | 0 |
-| 7 | Thermodynamics & Statistical Mechanics (Beginner) | Beginner | 4 books | 2 |
-| 8 | Thermodynamics & Statistical Mechanics (Advanced) | Advanced | 2 books | 0 |
+| # | Group | Level | Meeting Schedule | Materials | Members |
+|---|---|---|---|---|---|
+| 1 | Quantum & Particle Physics (Beginner) | Beginner | Sat 10:00 AM, online | 2 books | 2 |
+| 2 | Quantum & Particle Physics (Intermediate) | Intermediate | Wed 7:00 PM, online | 4 books | 2 |
+| 3 | Quantum & Particle Physics (Advanced) | Advanced | TBD (no members yet) | 1 book | 0 |
+| 4 | Astrophysics & General Relativity (Beginner) | Beginner | Sun 6:00 PM, online | 2 books | 1 |
+| 5 | Astrophysics & General Relativity (Intermediate) | Intermediate | Thu 4:00 PM, online | 4 books | 1 |
+| 6 | Astrophysics & General Relativity (Advanced) | Advanced | TBD (no members yet) | 1 book | 0 |
+| 7 | Thermodynamics & Statistical Mechanics (Beginner) | Beginner | Sat 2:00 PM, online | 4 books | 2 |
+| 8 | Thermodynamics & Statistical Mechanics (Advanced) | Advanced | TBD (no members yet) | 2 books | 0 |
 
 ### Materials (20 curated textbooks)
 

@@ -117,12 +117,87 @@ Each group targets a **single level**. The same topic may have multiple groups a
   "related_interests": ["particle-physics", "nuclear-physics", "optics"],
   "level": "intermediate",
   "members": ["maria-chen", "sofia-petrov"],
+  "schedule": {
+    "day": "Wednesday",
+    "time": "19:00",
+    "duration_minutes": 90,
+    "mode": "online",
+    "note": "Common slot based on members' evening availability"
+  },
   "created": "2026-04-02",
   "status": "active"
 }
 ```
 
-Materials in each group's directory (`data/materials/{group-id}/`) are curated to match the group's level.
+- `schedule` -- the group's regular meeting time (see **Meeting Schedule Flow** below). Set to `null` for groups with no members yet.
+- Materials in each group's directory (`data/materials/{group-id}/`) are curated to match the group's level.
+
+## Meeting Schedule Flow
+
+Every group has a regular meeting time that accommodates all members. The schedule is computed when the group is created and **re-negotiated** whenever members join or leave.
+
+### Schedule Schema
+
+```json
+{
+  "day": "Saturday",
+  "time": "10:00",
+  "duration_minutes": 60,
+  "mode": "online",
+  "note": "Common slot based on members' weekend availability"
+}
+```
+
+| Field | Description |
+|---|---|
+| `day` | Day of the week (e.g., "Monday", "Saturday") |
+| `time` | Start time in 24-hour format (e.g., "19:00") |
+| `duration_minutes` | Meeting length (default: 60 for beginner, 90 for intermediate/advanced) |
+| `mode` | "online" or "in-person" |
+| `note` | How the time was chosen; updated when re-negotiated |
+
+### When to Compute or Update the Schedule
+
+1. **Group creation** -- compute initial schedule from founding members' availability.
+2. **Member joins** -- re-check overlap; if the new member's availability conflicts, re-negotiate and update.
+3. **Member leaves** -- re-check if the remaining members have a better common slot.
+4. **User requests** -- "Change the meeting time for our group."
+
+### How to Compute the Schedule
+
+1. Read the `availability.preferred_times` for every member in the group (from `data/members/` or `data/personas/`).
+2. Find **common time slots** -- time windows that appear in all (or most) members' `preferred_times`.
+   - Preferred times vocabulary: `mornings` (8:00-12:00), `afternoons` (12:00-17:00), `evenings` (17:00-21:00), `weekends` (Saturday or Sunday, flexible time).
+3. **If all members share a slot**: pick it and assign a specific day and time within that window.
+4. **If no perfect overlap**: pick the slot that covers the **most members** and note who is excluded. Ask the user to confirm or adjust.
+5. **If only one member**: use their preferred time and note the schedule will be re-negotiated when more join.
+6. **If no members**: set `schedule` to `null`.
+7. Default `mode` to "online". The user can request "in-person" if the group prefers.
+
+### Presenting the Schedule to New Joiners
+
+When showing matched groups to a new joiner, **always include the meeting schedule**:
+
+```
+Matched groups:
+| # | Group                                    | Level        | Score | Meeting Schedule          |
+|---|------------------------------------------|--------------|-------|---------------------------|
+| 1 | Quantum & Particle Physics (Beginner)    | Beginner     | 3     | Sat 10:00 AM (online)     |
+| 2 | Thermo & Statistical Mechanics (Beginner) | Beginner    | 2     | Sat 2:00 PM (online)      |
+```
+
+If the new joiner's availability **conflicts** with a matched group's schedule:
+- Flag it: "Note: This group meets Saturday 10:00 AM, which may not match your preferred times (evenings)."
+- Offer to re-negotiate: "If you join, the group can discuss a new meeting time."
+
+### Re-Negotiation After Membership Change
+
+After adding or removing a member:
+1. Re-read all current members' availability.
+2. Re-compute common slots.
+3. If the current schedule still works for everyone, keep it.
+4. If not, propose a new time and update the group JSON.
+5. Announce: "Meeting time updated: {old day/time} -> {new day/time} to accommodate {member name}."
 
 ## Interest & Level Matching Algorithm
 
@@ -155,13 +230,21 @@ To find matches:
   "related_interests": [],
   "level": "beginner",
   "members": ["jane-doe", "john-smith"],
+  "schedule": {
+    "day": "Sunday",
+    "time": "10:00",
+    "duration_minutes": 60,
+    "mode": "online",
+    "note": "Common slot based on members' weekend availability"
+  },
   "created": "2026-04-02",
   "status": "active"
 }
 ```
 
 5. Update each member's `groups` array in their JSON file.
-6. Suggest next steps: collect materials, create a learning plan.
+6. Run the **Meeting Schedule Flow** to compute the group's meeting time from members' availability.
+7. Suggest next steps: collect materials, create a learning plan.
 
 ## Quit Flow (Member Leaves Group)
 
@@ -211,10 +294,10 @@ Alex then quits "astrophysics-relativity-beginner":
 
 | Action | Steps |
 |---|---|
-| **Add member** | Verify member exists, append to group's `members` array, update member's `groups` array |
+| **Add member** | Verify member exists, append to group's `members` array, update member's `groups` array, re-negotiate meeting schedule |
 | **Remove member / Quit** | Follow the **Quit Flow** above -- remove from group(s), demote to persona if no groups left |
 | **Deactivate group** | Set `status: "inactive"` in group JSON; run Quit Flow for all remaining members |
-| **List groups** | Read all group JSONs, present as table: Name, Interest, Level, Members, Status |
+| **List groups** | Read all group JSONs, present as table: Name, Interest, Level, Schedule, Members, Status |
 | **List members** | Read all member JSONs, present as table: Name, Interests, Levels, Groups |
 | **List personas** | Read all persona JSONs, present as table: Name, Interests, Status (unassigned) |
 
