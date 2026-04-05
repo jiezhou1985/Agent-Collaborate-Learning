@@ -1,0 +1,16 @@
+{
+  "id": "wei-zhang",
+  "name": "Wei Zhang",
+  "interests": ["mathematical-modeling", "optimization"],
+  "classes": ["MATH303"],
+  "levels": {
+    "mathematical-modeling": "intermediate",
+    "optimization": "intermediate"
+  },
+  "availability": {
+    "hours_per_week": 6,
+    "preferred_times": ["evenings"]
+  },
+  "groups": ["mathematical-modeling-intermediate"],
+  "registered": "2026-04-05"
+}

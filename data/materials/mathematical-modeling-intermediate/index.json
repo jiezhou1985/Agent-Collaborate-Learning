@@ -1,0 +1,74 @@
+[
+  {
+    "id": "giordano-fox-horton-mathematical-modeling",
+    "title": "A First Course in Mathematical Modeling (5th Ed.) -- Giordano, Fox & Horton",
+    "type": "book",
+    "url": "https://www.amazon.com/First-Course-Mathematical-Modeling/dp/1285050908",
+    "contributor": "system",
+    "tags": ["mathematical-modeling", "optimization", "simulation", "foundational"],
+    "difficulty": "intermediate",
+    "added": "2026-04-05",
+    "status": "active",
+    "file": "giordano-fox-horton-mathematical-modeling.md"
+  },
+  {
+    "id": "meerschaert-mathematical-modeling",
+    "title": "Mathematical Modeling (4th Ed.) -- Mark Meerschaert",
+    "type": "book",
+    "url": "https://www.amazon.com/Mathematical-Modeling-Mark-M-Meerschaert/dp/0123869129",
+    "contributor": "system",
+    "tags": ["mathematical-modeling", "optimization", "differential-equations", "dimensional-analysis"],
+    "difficulty": "intermediate",
+    "added": "2026-04-05",
+    "status": "active",
+    "file": "meerschaert-mathematical-modeling.md"
+  },
+  {
+    "id": "strogatz-nonlinear-dynamics",
+    "title": "Nonlinear Dynamics and Chaos (2nd Ed.) -- Steven Strogatz",
+    "type": "book",
+    "url": "https://www.amazon.com/Nonlinear-Dynamics-Chaos-Applications-Nonlinearity/dp/0813349109",
+    "contributor": "system",
+    "tags": ["mathematical-modeling", "dynamical-systems", "differential-equations", "chaos"],
+    "difficulty": "intermediate",
+    "added": "2026-04-05",
+    "status": "active",
+    "file": "strogatz-nonlinear-dynamics.md"
+  },
+  {
+    "id": "burden-faires-numerical-analysis",
+    "title": "Numerical Analysis (10th Ed.) -- Burden, Faires & Burden",
+    "type": "book",
+    "url": "https://www.amazon.com/Numerical-Analysis-Richard-L-Burden/dp/1305253663",
+    "contributor": "system",
+    "tags": ["numerical-methods", "simulation", "computational-mathematics", "approximation"],
+    "difficulty": "intermediate",
+    "added": "2026-04-05",
+    "status": "active",
+    "file": "burden-faires-numerical-analysis.md"
+  },
+  {
+    "id": "boyd-vandenberghe-convex-optimization",
+    "title": "Convex Optimization -- Stephen Boyd & Lieven Vandenberghe",
+    "type": "book",
+    "url": "https://web.stanford.edu/~boyd/cvxbook/",
+    "contributor": "system",
+    "tags": ["optimization", "mathematical-modeling", "linear-programming", "convex-analysis"],
+    "difficulty": "intermediate",
+    "added": "2026-04-05",
+    "status": "active",
+    "file": "boyd-vandenberghe-convex-optimization.md"
+  },
+  {
+    "id": "ross-simulation",
+    "title": "Simulation (6th Ed.) -- Sheldon Ross",
+    "type": "book",
+    "url": "https://www.amazon.com/Simulation-Sheldon-M-Ross/dp/0323857671",
+    "contributor": "system",
+    "tags": ["simulation", "monte-carlo", "stochastic-modeling", "probability"],
+    "difficulty": "intermediate",
+    "added": "2026-04-05",
+    "status": "active",
+    "file": "ross-simulation.md"
+  }
+]

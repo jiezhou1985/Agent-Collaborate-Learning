@@ -4,8 +4,14 @@
   "interest": "general-relativity",
   "related_interests": ["astrophysics", "mathematical-physics", "classical-mechanics"],
   "level": "advanced",
-  "members": [],
-  "schedule": null,
+  "members": ["lucas-silva"],
+  "schedule": {
+    "day": "Thursday",
+    "time": "19:00",
+    "duration_minutes": 90,
+    "mode": "online",
+    "note": "Based on founding member's evening availability; will re-negotiate when more members join"
+  },
   "created": "2026-04-02",
   "status": "active"
 }

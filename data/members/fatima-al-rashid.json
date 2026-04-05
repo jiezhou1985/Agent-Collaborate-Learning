@@ -1,0 +1,16 @@
+{
+  "id": "fatima-al-rashid",
+  "name": "Fatima Al-Rashid",
+  "interests": ["organic-chemistry", "biochemistry"],
+  "classes": ["CHEM201", "BIOL210"],
+  "levels": {
+    "organic-chemistry": "intermediate",
+    "biochemistry": "intermediate"
+  },
+  "availability": {
+    "hours_per_week": 5,
+    "preferred_times": ["mornings", "weekends"]
+  },
+  "groups": ["organic-chemistry-intermediate"],
+  "registered": "2026-04-05"
+}

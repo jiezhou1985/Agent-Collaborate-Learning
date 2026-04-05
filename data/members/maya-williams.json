@@ -1,0 +1,16 @@
+{
+  "id": "maya-williams",
+  "name": "Maya Williams",
+  "interests": ["machine-learning", "statistics"],
+  "classes": ["CS201", "STAT101"],
+  "levels": {
+    "machine-learning": "beginner",
+    "statistics": "beginner"
+  },
+  "availability": {
+    "hours_per_week": 5,
+    "preferred_times": ["weekends"]
+  },
+  "groups": ["machine-learning-beginner"],
+  "registered": "2026-04-05"
+}

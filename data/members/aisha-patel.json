@@ -1,0 +1,16 @@
+{
+  "id": "aisha-patel",
+  "name": "Aisha Patel",
+  "interests": ["quantum-mechanics", "particle-physics"],
+  "classes": ["PHYS401", "PHYS402"],
+  "levels": {
+    "quantum-mechanics": "advanced",
+    "particle-physics": "advanced"
+  },
+  "availability": {
+    "hours_per_week": 8,
+    "preferred_times": ["afternoons", "evenings"]
+  },
+  "groups": ["quantum-particle-physics-advanced"],
+  "registered": "2026-04-05"
+}

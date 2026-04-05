@@ -49,7 +49,7 @@ Create missing directories with `mkdir -p` as needed.
 
 ### New Group Onboarding (full flow)
 1. **group-formation** -- register members, create group
-2. **material-collection** -- gather initial resources from members
+2. **material-collection** -- if the group was just created and has no materials, auto-generate 5-7 curated resources for the group's topic and level; otherwise gather additional resources from members
 3. **learning-plan** -- create the study plan
 4. **quiz-design** -- generate Week 1 quiz
 5. **progress-tracking** -- initialize progress files for all members

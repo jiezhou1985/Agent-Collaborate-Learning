@@ -1,0 +1,15 @@
+{
+  "id": "yuki-nakamura",
+  "name": "Yuki Nakamura",
+  "interests": ["quantum-mechanics"],
+  "classes": ["PHYS101"],
+  "levels": {
+    "quantum-mechanics": "beginner"
+  },
+  "availability": {
+    "hours_per_week": 4,
+    "preferred_times": ["evenings", "weekends"]
+  },
+  "groups": ["quantum-particle-physics-beginner"],
+  "registered": "2026-04-05"
+}

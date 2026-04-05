@@ -4,13 +4,13 @@
   "interest": "general-relativity",
   "related_interests": ["astrophysics", "mathematical-physics", "classical-mechanics"],
   "level": "beginner",
-  "members": ["emma-larsson"],
+  "members": ["emma-larsson", "ryan-obrien"],
   "schedule": {
     "day": "Sunday",
     "time": "18:00",
     "duration_minutes": 60,
     "mode": "online",
-    "note": "Based on member's evening/weekend availability; will re-negotiate when more members join"
+    "note": "Evenings and weekends shared by both members"
   },
   "created": "2026-04-02",
   "status": "active"

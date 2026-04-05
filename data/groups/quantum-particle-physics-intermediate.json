@@ -4,13 +4,13 @@
   "interest": "quantum-mechanics",
   "related_interests": ["particle-physics", "nuclear-physics", "optics"],
   "level": "intermediate",
-  "members": ["maria-chen", "sofia-petrov"],
+  "members": ["maria-chen", "sofia-petrov", "hannah-johansson"],
   "schedule": {
     "day": "Wednesday",
-    "time": "19:00",
+    "time": "17:00",
     "duration_minutes": 90,
     "mode": "online",
-    "note": "Common slot based on members' evening availability"
+    "note": "Evenings shared by all 3 members (adjusted from 19:00 to 17:00 to accommodate afternoons)"
   },
   "created": "2026-04-02",
   "status": "active"

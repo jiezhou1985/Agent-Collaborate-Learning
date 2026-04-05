@@ -1,0 +1,16 @@
+{
+  "id": "carlos-mendez",
+  "name": "Carlos Mendez",
+  "interests": ["thermodynamics", "statistical-mechanics"],
+  "classes": ["PHYS150"],
+  "levels": {
+    "thermodynamics": "beginner",
+    "statistical-mechanics": "beginner"
+  },
+  "availability": {
+    "hours_per_week": 5,
+    "preferred_times": ["weekends"]
+  },
+  "groups": ["thermo-statistical-mechanics-beginner"],
+  "registered": "2026-04-05"
+}

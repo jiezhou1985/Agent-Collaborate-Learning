@@ -1,0 +1,16 @@
+{
+  "id": "ryan-obrien",
+  "name": "Ryan O'Brien",
+  "interests": ["astrophysics", "general-relativity"],
+  "classes": ["ASTR101"],
+  "levels": {
+    "astrophysics": "beginner",
+    "general-relativity": "beginner"
+  },
+  "availability": {
+    "hours_per_week": 4,
+    "preferred_times": ["evenings", "weekends"]
+  },
+  "groups": ["astrophysics-relativity-beginner"],
+  "registered": "2026-04-05"
+}

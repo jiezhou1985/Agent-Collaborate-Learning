@@ -1,0 +1,15 @@
+{
+  "id": "jie-zhou",
+  "name": "Jie Zhou",
+  "interests": ["mathematical-modeling"],
+  "classes": [],
+  "levels": {
+    "mathematical-modeling": "intermediate"
+  },
+  "availability": {
+    "hours_per_week": 10,
+    "preferred_times": ["weekday-evenings"]
+  },
+  "groups": ["mathematical-modeling-intermediate"],
+  "registered": "2026-04-05"
+}

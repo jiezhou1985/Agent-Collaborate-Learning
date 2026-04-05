@@ -1,0 +1,17 @@
+{
+  "id": "mathematical-modeling-intermediate",
+  "name": "Mathematical Modeling (Intermediate)",
+  "interest": "mathematical-modeling",
+  "related_interests": ["optimization", "differential-equations", "numerical-methods", "simulation"],
+  "level": "intermediate",
+  "members": ["jie-zhou", "wei-zhang"],
+  "schedule": {
+    "day": "Tuesday",
+    "time": "17:30",
+    "duration_minutes": 90,
+    "mode": "online",
+    "note": "Weekday evenings shared by both members"
+  },
+  "created": "2026-04-05",
+  "status": "active"
+}

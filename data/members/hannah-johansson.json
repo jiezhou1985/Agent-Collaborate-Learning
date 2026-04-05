@@ -1,0 +1,16 @@
+{
+  "id": "hannah-johansson",
+  "name": "Hannah Johansson",
+  "interests": ["particle-physics", "quantum-mechanics"],
+  "classes": ["PHYS301"],
+  "levels": {
+    "particle-physics": "intermediate",
+    "quantum-mechanics": "intermediate"
+  },
+  "availability": {
+    "hours_per_week": 5,
+    "preferred_times": ["afternoons", "evenings"]
+  },
+  "groups": ["quantum-particle-physics-intermediate"],
+  "registered": "2026-04-05"
+}

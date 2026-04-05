@@ -1,0 +1,16 @@
+{
+  "id": "lucas-silva",
+  "name": "Lucas Silva",
+  "interests": ["general-relativity", "differential-geometry"],
+  "classes": ["PHYS401", "MATH401"],
+  "levels": {
+    "general-relativity": "advanced",
+    "differential-geometry": "advanced"
+  },
+  "availability": {
+    "hours_per_week": 7,
+    "preferred_times": ["evenings"]
+  },
+  "groups": ["astrophysics-relativity-advanced"],
+  "registered": "2026-04-05"
+}

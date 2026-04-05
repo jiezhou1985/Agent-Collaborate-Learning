@@ -1,0 +1,17 @@
+{
+  "id": "machine-learning-beginner",
+  "name": "Machine Learning (Beginner)",
+  "interest": "machine-learning",
+  "related_interests": ["statistics", "linear-algebra", "python-programming"],
+  "level": "beginner",
+  "members": ["maya-williams"],
+  "schedule": {
+    "day": "Sunday",
+    "time": "11:00",
+    "duration_minutes": 60,
+    "mode": "online",
+    "note": "Based on founding member's weekend availability; will re-negotiate when more members join"
+  },
+  "created": "2026-04-05",
+  "status": "active"
+}

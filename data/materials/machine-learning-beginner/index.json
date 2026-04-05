@@ -1,0 +1,62 @@
+[
+  {
+    "id": "geron-hands-on-ml",
+    "title": "Hands-On Machine Learning with Scikit-Learn, Keras & TensorFlow (3rd Ed.) -- Aurelien Geron",
+    "type": "book",
+    "url": "https://www.amazon.com/Hands-Machine-Learning-Scikit-Learn-TensorFlow/dp/1098125975",
+    "contributor": "system",
+    "tags": ["machine-learning", "python-programming", "deep-learning", "practical"],
+    "difficulty": "beginner",
+    "added": "2026-04-05",
+    "status": "active",
+    "file": "geron-hands-on-ml.md"
+  },
+  {
+    "id": "james-islr",
+    "title": "An Introduction to Statistical Learning (2nd Ed.) -- James, Witten, Hastie & Tibshirani",
+    "type": "book",
+    "url": "https://www.statlearning.com/",
+    "contributor": "system",
+    "tags": ["statistics", "machine-learning", "regression", "classification"],
+    "difficulty": "beginner",
+    "added": "2026-04-05",
+    "status": "active",
+    "file": "james-islr.md"
+  },
+  {
+    "id": "ng-ml-coursera",
+    "title": "Machine Learning Specialization -- Andrew Ng (Coursera)",
+    "type": "video",
+    "url": "https://www.coursera.org/specializations/machine-learning-introduction",
+    "contributor": "system",
+    "tags": ["machine-learning", "neural-networks", "foundational"],
+    "difficulty": "beginner",
+    "added": "2026-04-05",
+    "status": "active",
+    "file": "ng-ml-coursera.md"
+  },
+  {
+    "id": "muller-guido-intro-ml-python",
+    "title": "Introduction to Machine Learning with Python -- Muller & Guido",
+    "type": "book",
+    "url": "https://www.amazon.com/Introduction-Machine-Learning-Python-Scientists/dp/1449369413",
+    "contributor": "system",
+    "tags": ["machine-learning", "python-programming", "scikit-learn"],
+    "difficulty": "beginner",
+    "added": "2026-04-05",
+    "status": "active",
+    "file": "muller-guido-intro-ml-python.md"
+  },
+  {
+    "id": "khan-academy-statistics",
+    "title": "Statistics and Probability -- Khan Academy",
+    "type": "video",
+    "url": "https://www.khanacademy.org/math/statistics-probability",
+    "contributor": "system",
+    "tags": ["statistics", "probability", "foundational"],
+    "difficulty": "beginner",
+    "added": "2026-04-05",
+    "status": "active",
+    "file": "khan-academy-statistics.md"
+  }
+]

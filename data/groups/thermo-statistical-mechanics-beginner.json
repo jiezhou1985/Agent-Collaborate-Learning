@@ -4,13 +4,13 @@
   "interest": "thermodynamics",
   "related_interests": ["statistical-mechanics", "computational-physics"],
   "level": "beginner",
-  "members": ["james-okafor", "david-kim"],
+  "members": ["james-okafor", "david-kim", "carlos-mendez"],
   "schedule": {
     "day": "Saturday",
     "time": "14:00",
     "duration_minutes": 60,
     "mode": "online",
-    "note": "Common slot based on members' weekend availability"
+    "note": "Weekends shared by all 3 members"
   },
   "created": "2026-04-02",
   "status": "active"

@@ -94,6 +94,7 @@ When a new persona decides to join, match and promote them:
 9. **If the topic matches but no group exists at the persona's level**:
    - Create a new level-specific group under `data/groups/` (e.g., `quantum-particle-physics-advanced`).
    - Set up a corresponding materials directory at `data/materials/{group-id}/` with an empty `index.json`.
+   - Auto-generate 5-7 initial materials for the group's topic and level (invoke material-collection).
    - Set the persona as the first member.
    - Move the file to `data/members/`.
    - Announce: "Created new group: {Group Name} ({Level}). {Name} is the founding member."
@@ -101,6 +102,7 @@ When a new persona decides to join, match and promote them:
     - Confirm the topic is genuinely different from all existing groups (not a subtopic of an existing one).
     - Create a new group at the persona's level under `data/groups/`.
     - Set up a corresponding materials directory with an empty `index.json`.
+    - Auto-generate 5-7 initial materials for the group's topic and level (invoke material-collection).
     - Set the persona as the first member with `related_interests` from their other interests.
     - Move the file to `data/members/`.
     - Announce: "No existing group matched. Created new group: {Group Name} ({Level}). {Name} is the founding member."
@@ -244,7 +246,8 @@ To find matches:
 
 5. Update each member's `groups` array in their JSON file.
 6. Run the **Meeting Schedule Flow** to compute the group's meeting time from members' availability.
-7. Suggest next steps: collect materials, create a learning plan.
+7. **Auto-generate initial materials** -- invoke the material-collection skill to populate the group's catalog with 5-7 curated resources appropriate for the group's topic and level. This ensures every new group starts with a useful resource library.
+8. Suggest next steps: create a learning plan, generate the first quiz.
 
 ## Quit Flow (Member Leaves Group)
 

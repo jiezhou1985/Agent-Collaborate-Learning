@@ -4,13 +4,13 @@
   "interest": "quantum-mechanics",
   "related_interests": ["particle-physics", "nuclear-physics", "optics"],
   "level": "beginner",
-  "members": ["priya-sharma", "lily-tanaka"],
+  "members": ["priya-sharma", "lily-tanaka", "yuki-nakamura"],
   "schedule": {
     "day": "Saturday",
     "time": "10:00",
     "duration_minutes": 60,
     "mode": "online",
-    "note": "Common slot based on members' weekend availability"
+    "note": "Weekends shared by all 3 members"
   },
   "created": "2026-04-02",
   "status": "active"

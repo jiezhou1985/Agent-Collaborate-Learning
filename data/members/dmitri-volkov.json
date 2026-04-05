@@ -1,0 +1,16 @@
+{
+  "id": "dmitri-volkov",
+  "name": "Dmitri Volkov",
+  "interests": ["statistical-mechanics", "computational-physics"],
+  "classes": ["PHYS410"],
+  "levels": {
+    "statistical-mechanics": "advanced",
+    "computational-physics": "advanced"
+  },
+  "availability": {
+    "hours_per_week": 6,
+    "preferred_times": ["evenings", "weekends"]
+  },
+  "groups": ["thermo-statistical-mechanics-advanced"],
+  "registered": "2026-04-05"
+}

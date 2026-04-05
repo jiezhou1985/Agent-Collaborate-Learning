@@ -1,0 +1,62 @@
+[
+  {
+    "id": "clayden-organic-chemistry",
+    "title": "Organic Chemistry (2nd Ed.) -- Clayden, Greeves, Warren & Wothers",
+    "type": "book",
+    "url": "https://www.amazon.com/Organic-Chemistry-Jonathan-Clayden/dp/0199270293",
+    "contributor": "system",
+    "tags": ["organic-chemistry", "reaction-mechanisms", "foundational"],
+    "difficulty": "intermediate",
+    "added": "2026-04-05",
+    "status": "active",
+    "file": "clayden-organic-chemistry.md"
+  },
+  {
+    "id": "bruice-organic-chemistry",
+    "title": "Organic Chemistry (8th Ed.) -- Paula Bruice",
+    "type": "book",
+    "url": "https://www.amazon.com/Organic-Chemistry-8th-Paula-Bruice/dp/0134042824",
+    "contributor": "system",
+    "tags": ["organic-chemistry", "biochemistry", "undergraduate"],
+    "difficulty": "intermediate",
+    "added": "2026-04-05",
+    "status": "active",
+    "file": "bruice-organic-chemistry.md"
+  },
+  {
+    "id": "klein-organic-chemistry-mechanisms",
+    "title": "Organic Chemistry as a Second Language (4th Ed.) -- David Klein",
+    "type": "book",
+    "url": "https://www.amazon.com/Organic-Chemistry-Second-Language-Semester/dp/1119493889",
+    "contributor": "system",
+    "tags": ["organic-chemistry", "reaction-mechanisms", "problem-solving"],
+    "difficulty": "intermediate",
+    "added": "2026-04-05",
+    "status": "active",
+    "file": "klein-organic-chemistry-mechanisms.md"
+  },
+  {
+    "id": "lehninger-biochemistry",
+    "title": "Lehninger Principles of Biochemistry (8th Ed.) -- Nelson & Cox",
+    "type": "book",
+    "url": "https://www.amazon.com/Lehninger-Principles-Biochemistry-David-Nelson/dp/1319228003",
+    "contributor": "system",
+    "tags": ["biochemistry", "metabolism", "molecular-biology"],
+    "difficulty": "intermediate",
+    "added": "2026-04-05",
+    "status": "active",
+    "file": "lehninger-biochemistry.md"
+  },
+  {
+    "id": "carey-sundberg-advanced-organic",
+    "title": "Advanced Organic Chemistry: Part A (5th Ed.) -- Carey & Sundberg",
+    "type": "book",
+    "url": "https://www.amazon.com/Advanced-Organic-Chemistry-Part-Structure/dp/0387683461",
+    "contributor": "system",
+    "tags": ["organic-chemistry", "synthesis", "stereochemistry"],
+    "difficulty": "intermediate",
+    "added": "2026-04-05",
+    "status": "active",
+    "file": "carey-sundberg-advanced-organic.md"
+  }
+]
