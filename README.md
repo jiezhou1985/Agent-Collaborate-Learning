@@ -1,239 +1,570 @@
 # Agent-Collaborate-Learning
 
-An AI-powered collaborative learning agent that connects people around shared interests, helps them form study groups, curate resources, build structured learning plans, generate assessments, and track progress -- all through natural conversation.
+An AI-powered collaborative learning agent that connects people around shared academic interests, helps them form study groups, curate resources, build structured learning plans, generate assessments, and track progress -- all through natural conversation.
 
 Built on [Claude Code](https://claude.ai/code) with a modular skill system.
 
 ---
 
-## How to Use This Agent
+## Table of Contents
 
-### Prerequisites
+- [Prerequisites](#prerequisites)
+- [Installation & Setup](#installation--setup)
+- [Quick Start](#quick-start)
+- [Architecture Overview](#architecture-overview)
+- [User Manual](#user-manual)
+  - [1. Registering as a New Member](#1-registering-as-a-new-member)
+  - [2. Browsing & Joining Groups](#2-browsing--joining-groups)
+  - [3. Collecting Learning Materials](#3-collecting-learning-materials)
+  - [4. Creating a Learning Plan](#4-creating-a-learning-plan)
+  - [5. Generating Quizzes & Assessments](#5-generating-quizzes--assessments)
+  - [6. Tracking Progress](#6-tracking-progress)
+  - [7. Managing Groups & Members](#7-managing-groups--members)
+- [Common Workflows](#common-workflows)
+- [Prompting Guide](#prompting-guide)
+- [Data Model Reference](#data-model-reference)
+- [Current Pre-Populated Data](#current-pre-populated-data)
+- [Troubleshooting](#troubleshooting)
 
-- [Claude Code CLI](https://docs.anthropic.com/en/docs/claude-code) installed and authenticated
-- This repository cloned locally
+---
 
-### Starting the Agent
+## Prerequisites
+
+Before using this agent, make sure you have the following:
+
+| Requirement | Details |
+|---|---|
+| **Claude Code CLI** | Install from [docs.anthropic.com](https://docs.anthropic.com/en/docs/claude-code). Requires Node.js >= 18. |
+| **Anthropic API key** | Set via `ANTHROPIC_API_KEY` environment variable, or authenticate through Claude Code's built-in login. |
+| **Git** | Required for version control of group data. Any recent version works. |
+| **Terminal** | Bash or Zsh on macOS / Linux. Windows users can use WSL. |
+| **Disk space** | Minimal -- all data is stored as small JSON and Markdown files. |
+
+No additional dependencies (no `package.json`, `requirements.txt`, or external libraries). The agent runs entirely within Claude Code's skill system.
+
+---
+
+## Installation & Setup
+
+### 1. Clone the repository
 
 ```bash
+git clone <repository-url>
 cd Agent-Collaborate-Learning
+```
+
+### 2. Verify the project structure
+
+```bash
+ls -la .claude/skills/
+```
+
+You should see six skill directories: `orchestrator/`, `group-formation/`, `material-collection/`, `learning-plan/`, `quiz-design/`, `progress-tracking/`.
+
+### 3. Start the agent
+
+```bash
 claude
 ```
 
-Once the conversation starts, the agent's orchestrator automatically routes your requests to the right skill. Just describe what you need in plain language.
+Claude Code automatically loads the skills from `.claude/skills/` and the configuration from `.claude/settings.json`. The orchestrator skill routes all your requests -- just start talking.
 
----
+### 4. (Optional) Verify data directories
 
-## Step-by-Step Guide
+The agent creates missing directories as needed, but you can confirm the data structure:
 
-### Step 1: Register as a New Member
-
-Tell the agent you'd like to join. It will ask for:
-
-| Field | Required | Example |
-|---|---|---|
-| Name | Yes | "Maria Chen" |
-| Interests | Yes | quantum mechanics, particle physics |
-| Current classes | No | PHYS301, MATH202 |
-| Level per interest | No | beginner / intermediate / advanced |
-| Hours per week | No | 6 |
-| Preferred times | No | evenings, weekends |
-
-**Example prompt:**
-> "I'd like to register. My name is Maria Chen, I'm interested in quantum mechanics and particle physics."
-
-The agent saves your profile as a **persona** (candidate) in `data/personas/`. You don't need to know your interests right away -- the agent will keep your basic info on file.
-
----
-
-### Step 2: Get Matched to Study Groups
-
-After registration, the agent automatically checks for existing groups that match your interests:
-
-- **If matches are found** -- it shows you the matching groups with overlap scores and asks you to confirm. You can join multiple groups.
-- **If no matches exist** -- it creates a new group with you as the founding member.
-
-Once you confirm, your profile is promoted from persona to **member** (`data/members/`) and you're added to the group roster.
-
-**Example prompt:**
-> "Can you match me to any groups?"
-
----
-
-### Step 3: Collect Learning Materials
-
-Add resources your group can use -- textbooks, articles, videos, lecture notes, exercises.
-
-**Example prompts:**
-> "Add Griffiths' Introduction to Quantum Mechanics as a resource for our quantum group."
->
-> "What materials do we have for astrophysics?"
->
-> "Recommend something for next week's topics."
-
-The agent stores materials with metadata (difficulty, tags, type) and can search, filter, rate, annotate, or archive resources.
-
----
-
-### Step 4: Create a Learning Plan
-
-Build a structured week-by-week study plan for your group.
-
-**Example prompts:**
-> "Create an 8-week learning plan for the quantum group, 6 hours per week."
->
-> "We're taking PHYS301 -- make a plan that goes deeper than the class."
-
-The plan includes weekly topics, learning objectives, linked materials from your catalog, collaborative activities, and milestones.
-
----
-
-### Step 5: Generate Quizzes and Tests
-
-Create assessments aligned to your learning plan objectives.
-
-**Example prompts:**
-> "Generate a quiz covering weeks 1-3 of our quantum plan."
->
-> "Create a practice problem set on thermodynamic potentials, medium difficulty."
->
-> "Grade my answers for the week 3 quiz."
-
-The agent produces questions (multiple-choice, short-answer, problem-solving, etc.), answer keys with explanations, and grading rubrics. Scores are recorded in your progress data.
-
----
-
-### Step 6: Track Progress
-
-Monitor how individuals and the group are doing.
-
-**Example prompts:**
-> "I finished reading the Griffiths chapter and the Feynman lectures."
->
-> "Show me the progress report for the quantum group."
->
-> "Who needs help this week?"
-
-The agent tracks completed materials, assessment scores, weekly milestones, and activity streaks. Members are categorized as **ahead**, **on-track**, **needs-help**, or **inactive**, with alerts and recommendations.
-
----
-
-### Step 7: Manage Your Group
-
-You can update group membership at any time.
-
-**Example prompts:**
-> "Add a new member to the astrophysics group."
->
-> "I want to leave the thermodynamics group."
->
-> "List all active groups."
->
-> "Show me all registered personas."
-
-If a member leaves all groups, they're moved back to persona status automatically.
-
----
-
-## Common Workflows
-
-The orchestrator supports multi-step workflows. You can trigger them directly:
-
-| Workflow | What Happens |
-|---|---|
-| **New group onboarding** | Register members, gather materials, create plan, generate first quiz, initialize progress |
-| **Weekly check-in** | Log completions, generate progress report, create weekly quiz, recommend next materials |
-| **Help a struggling member** | Identify gaps, find supplementary materials, generate targeted practice, adjust pace |
-
-**Example:**
-> "Let's do a weekly check-in for the quantum group."
-
----
-
-## Skills Reference
-
-All agent skills live in `.claude/skills/`:
-
-| Skill | File | Purpose |
-|---|---|---|
-| orchestrator | `.claude/skills/orchestrator/SKILL.md` | Master coordinator -- routes requests, manages multi-skill workflows |
-| group-formation | `.claude/skills/group-formation/SKILL.md` | Member registration, interest matching, group creation and management |
-| material-collection | `.claude/skills/material-collection/SKILL.md` | Resource gathering, curation, search, ratings, and recommendations |
-| learning-plan | `.claude/skills/learning-plan/SKILL.md` | Structured week-by-week study plans extending class content |
-| quiz-design | `.claude/skills/quiz-design/SKILL.md` | Assessment generation, answer keys, grading, and feedback |
-| progress-tracking | `.claude/skills/progress-tracking/SKILL.md` | Progress logging, reports, alerts, streaks, and celebrations |
-
----
-
-## Data Model
-
-All persistent data is stored as JSON and Markdown files under `data/`:
-
-```
-data/
-  personas/{member-id}.json          # Registered candidates (not yet in a group)
-  members/{member-id}.json           # Active members (assigned to 1+ groups)
-  groups/{group-id}.json             # Group definitions and rosters
-  materials/{group-id}/
-    index.json                       # Resource catalog for the group
-    {material-id}.md                 # Individual resource details
-  plans/{group-id}/plan.json         # Weekly learning plan
-  assessments/{group-id}/
-    {assessment-id}.json             # Quizzes, tests, practice sets
-  progress/{group-id}/
-    {member-id}.json                 # Per-member progress log
-    summary.json                     # Aggregate group stats
+```bash
+ls data/
 ```
 
-### Member Lifecycle
+Expected: `personas/`, `members/`, `groups/`, `materials/`, `plans/`, `assessments/`, `progress/`.
+
+---
+
+## Quick Start
+
+Here's the fastest path from zero to a working study group:
 
 ```
-Register --> data/personas/    (candidate, no group yet)
-                |
-          Join group(s)
-                |
-                v
-            data/members/      (active participant)
-                |
-          Leave all groups
-                |
-                v
-            data/personas/     (back to candidate)
+You:   "Hi, I'm Alex. I'm interested in quantum mechanics at the beginner level. 
+        I can study about 5 hours per week, mostly on weekends."
+
+Agent: [Registers you as a persona, shows matching groups, asks to confirm]
+
+You:   "Yes, I'll join the Quantum & Particle Physics beginner group."
+
+Agent: [Promotes you to member, adds you to the group]
+
+You:   "What materials does the group have?"
+
+Agent: [Shows the 2 beginner-level books: Feynman Lectures Vol. III and Zettili]
+
+You:   "Create a 6-week learning plan for our group."
+
+Agent: [Builds a week-by-week plan with objectives, materials, and milestones]
+
+You:   "Generate a quiz for week 1."
+
+Agent: [Creates a quiz aligned to week 1 objectives with answer key]
 ```
 
 ---
 
-## Current State
+## Architecture Overview
 
-The project comes pre-populated with sample data for a physics learning community:
+### How the Agent Works
 
-| Data | Count | Details |
-|---|---|---|
-| Personas | 9 | Physics students with varied interests and levels |
-| Groups | 8 | Level-specific groups across 3 topics (see table below) |
-| Materials | 20 | Curated textbooks, filtered by difficulty into each level group |
-| Learning plans | 0 | Ready to create |
-| Assessments | 0 | Ready to generate |
-| Progress records | 0 | Ready to track |
+The agent is built on Claude Code's **skill system** -- a set of Markdown files that define specialized capabilities. When you type a message, the **orchestrator** skill analyzes your intent and delegates to the right specialist:
 
-### Available Groups
+```
+Your message
+    |
+    v
+Orchestrator (routes by intent)
+    |
+    +---> group-formation     (register, join, leave, list)
+    +---> material-collection (add, search, rate, recommend)
+    +---> learning-plan       (create, modify, view plans)
+    +---> quiz-design         (generate, grade, answer keys)
+    +---> progress-tracking   (log, report, alerts, streaks)
+```
+
+### Skill Dependency Order
+
+Some skills depend on others. The orchestrator respects this order:
+
+```
+group-formation  (must exist before anything group-specific)
+       |
+       v
+material-collection  (gather resources first)
+       |
+       v
+learning-plan  (plan uses materials)
+       |
+       v
+quiz-design  (quizzes align to plan objectives)
+
+progress-tracking  (can run anytime after a group exists)
+```
+
+### Configuration
+
+The agent's behavior is configured in `.claude/settings.json`:
+
+- **Permissions**: The agent can read, write, and edit files; run git commands; and search the codebase. Access to `.entire/metadata/` is denied.
+- **Hooks**: Session lifecycle events (start, end, stop) and tool-use events (pre/post task, todo updates) are managed by the harness.
+
+You do not need to modify `settings.json` for normal use.
+
+---
+
+## User Manual
+
+### 1. Registering as a New Member
+
+Registration creates your profile so the agent knows your interests, level, and availability.
+
+#### What the agent asks for
+
+| Field | Required | Description | Example |
+|---|---|---|---|
+| **Name** | Yes | Your full name | "Maria Chen" |
+| **Interests** | Yes (can add later) | Topics you want to study | quantum mechanics, particle physics |
+| **Current classes** | No | Classes you're enrolled in | PHYS301, MATH202 |
+| **Level per interest** | No (defaults to beginner) | beginner / intermediate / advanced | quantum mechanics: intermediate |
+| **Hours per week** | No | How much time you can commit | 6 |
+| **Preferred times** | No | When you're available | evenings, weekends |
+
+#### What happens behind the scenes
+
+1. The agent generates a member ID from your name (e.g., `maria-chen`).
+2. Your profile is saved as a **persona** in `data/personas/maria-chen.json`.
+3. You are a candidate until you join a group -- at that point, your file moves to `data/members/`.
+
+#### Partial registration
+
+You don't need all the details upfront. This is perfectly fine:
+
+> "I'm Sam Park. I'm not sure what I want to study yet."
+
+The agent saves your name and asks follow-up questions when you're ready.
+
+#### Profile format
+
+Your JSON profile looks like this:
+
+```json
+{
+  "id": "maria-chen",
+  "name": "Maria Chen",
+  "interests": ["quantum-mechanics", "particle-physics", "linear-algebra"],
+  "classes": ["PHYS301", "MATH202"],
+  "levels": {
+    "quantum-mechanics": "intermediate",
+    "particle-physics": "beginner",
+    "linear-algebra": "advanced"
+  },
+  "availability": {
+    "hours_per_week": 6,
+    "preferred_times": ["evenings", "weekends"]
+  },
+  "groups": [],
+  "registered": "2026-04-05"
+}
+```
+
+---
+
+### 2. Browsing & Joining Groups
+
+#### Level-specific groups
+
+Every group targets a **single level** (beginner, intermediate, or advanced). The same topic may have separate groups at different levels. This ensures materials, plans, and quizzes are appropriate for everyone in the group.
+
+#### Viewing available groups
+
+Ask the agent to list groups. It will show a table like this:
 
 | # | Group | Topic | Level | Materials | Members |
 |---|---|---|---|---|---|
 | 1 | Quantum & Particle Physics (Beginner) | Quantum Mechanics | Beginner | 2 books | 2 |
 | 2 | Quantum & Particle Physics (Intermediate) | Quantum Mechanics | Intermediate | 4 books | 2 |
-| 3 | Quantum & Particle Physics (Advanced) | Quantum Mechanics | Advanced | 1 book | 0 |
-| 4 | Astrophysics & General Relativity (Beginner) | General Relativity | Beginner | 2 books | 1 |
-| 5 | Astrophysics & General Relativity (Intermediate) | General Relativity | Intermediate | 4 books | 1 |
-| 6 | Astrophysics & General Relativity (Advanced) | General Relativity | Advanced | 1 book | 0 |
-| 7 | Thermodynamics & Statistical Mechanics (Beginner) | Thermodynamics | Beginner | 4 books | 2 |
-| 8 | Thermodynamics & Statistical Mechanics (Advanced) | Thermodynamics | Advanced | 2 books | 0 |
+| 3 | Astrophysics & General Relativity (Beginner) | General Relativity | Beginner | 2 books | 1 |
+| ... | ... | ... | ... | ... | ... |
+
+#### Auto-matching
+
+The agent scores groups based on your interests:
+- **+2 points** for a match on the group's primary topic
+- **+1 point** for a match on the group's related interests
+- Groups with score >= 1 are shown as matches
+- Your self-assessed level determines which level-group you're placed in
+
+#### Joining
+
+When you confirm a match, the agent:
+1. Adds the group ID to your `groups` array
+2. Moves your file from `data/personas/` to `data/members/`
+3. Adds your ID to the group's `members` array
+
+You can join **multiple groups** across different topics.
+
+#### Proposing a new topic
+
+If your interest doesn't match any existing group, tell the agent. It will create a new group if the topic is **fundamentally different** from what already exists (not a subtopic of an existing group).
+
+- "Electrodynamics" -- new group (not covered by any existing group)
+- "Nuclear physics" -- would fit under the existing Quantum & Particle Physics group
+
+#### Switching levels
+
+If you realize your level assessment was off:
+
+> "I want to switch from the quantum beginner group to intermediate."
+
+The agent removes you from one and adds you to the other.
+
+#### Leaving a group
+
+> "I want to leave the thermodynamics group."
+
+If you leave all groups, your profile moves back from `data/members/` to `data/personas/`.
+
+---
+
+### 3. Collecting Learning Materials
+
+Materials are learning resources shared within a group -- textbooks, articles, videos, lecture notes, exercises, and more.
+
+#### Adding a resource
+
+The agent collects:
+
+| Field | Required | Description |
+|---|---|---|
+| **Title** | Yes | Name of the resource |
+| **Type** | Yes | book / article / video / notes / exercise / other |
+| **URL** | No | Link to the resource |
+| **Tags** | Yes | Topic tags for searchability |
+| **Difficulty** | Yes | beginner / intermediate / advanced |
+| **Description** | No | What the resource covers |
+
+Each resource gets:
+- A JSON entry in `data/materials/{group-id}/index.json`
+- A Markdown file at `data/materials/{group-id}/{material-id}.md` with full details, prerequisites, and a group notes section
+
+#### Resource Markdown format
+
+```markdown
+# Introduction to Quantum Mechanics (3rd Ed.) -- Griffiths
+
+- **Type:** book
+- **URL:** https://example.com
+- **Contributor:** maria-chen
+- **Tags:** quantum-mechanics, undergraduate, foundational
+- **Difficulty:** intermediate
+- **Added:** 2026-04-05
+
+## Description
+[What the resource covers and why it's useful]
+
+## Prerequisites
+[What you should know before using this resource]
+
+## Group Notes
+_(Members can append notes here)_
+```
+
+#### What you can do with materials
+
+| Action | What it does |
+|---|---|
+| **Search** | Find materials by tag, difficulty, type, or contributor |
+| **Rate** | Give a score (1-5); the agent computes the group average |
+| **Annotate** | Add notes visible to the whole group |
+| **Archive** | Hide a resource from default searches (not deleted) |
+| **Recommend** | The agent suggests what to read next based on your plan and progress |
+
+#### How recommendations work
+
+1. The agent reads your group's learning plan
+2. Identifies the current or next week's topics
+3. Finds materials tagged with those topics that you haven't completed yet
+4. Ranks by: topic relevance > difficulty match > rating
+5. Shows the top 3-5 with reasons
+
+---
+
+### 4. Creating a Learning Plan
+
+A learning plan is a structured week-by-week study schedule for a group.
+
+#### What the agent needs
+
+| Input | Required | Description |
+|---|---|---|
+| **Group** | Yes | Which group the plan is for |
+| **Duration** | Yes | Number of weeks |
+| **Hours per week** | Yes | Time commitment |
+| **Starting knowledge** | No | What the group already knows |
+| **Goal** | No | What the group wants to achieve |
+| **Class to extend** | No | A current class to go deeper than |
+
+#### What the plan contains
+
+Each week includes:
+- **Topic** for the week
+- **Learning objectives** (measurable)
+- **Material references** linked from the group's catalog
+- **Activities** (at least one collaborative task per week)
+- **Milestone** (a measurable checkpoint)
+
+#### Design principles
+
+The agent follows these principles when building plans:
+
+1. **Build on classroom content** -- extend, don't repeat what a class already covers
+2. **Spiral progression** -- revisit earlier concepts in deeper contexts
+3. **Mix theory and practice** -- alternate reading with problem-solving
+4. **Group activities** -- at least one collaborative task per week
+5. **Clear milestones** -- measurable per-week checkpoints
+
+#### Extending a class
+
+If your group is taking a class together, tell the agent the syllabus or topic list. It will:
+- Identify what the class covers superficially or skips
+- Build a plan that fills those gaps
+- Note which class topics each week extends
+
+#### Modifying a plan
+
+You can ask the agent to:
+- Add or remove weeks
+- Reorder topics
+- Adjust the pace
+- Update material references (the agent validates that referenced materials exist)
+
+#### Storage
+
+Plans are saved to `data/plans/{group-id}/plan.json`.
+
+---
+
+### 5. Generating Quizzes & Assessments
+
+The agent creates assessments aligned to your learning plan objectives.
+
+#### Creating an assessment
+
+Tell the agent:
+
+| Input | Required | Description |
+|---|---|---|
+| **Group** | Yes | Which group |
+| **Scope** | Yes | Which weeks or topics to cover |
+| **Type** | No | quiz / test / practice set (default: quiz) |
+| **Question types** | No | Multiple-choice, short-answer, true/false, problem-solving, essay |
+| **Difficulty mix** | No | Default: 40% easy, 40% medium, 20% hard |
+| **Time limit** | No | Minutes allowed |
+
+#### Question design
+
+The agent designs questions following Bloom's taxonomy:
+- **Remember / Understand** -- recall and explain concepts
+- **Apply** -- use concepts in new situations
+- **Analyze / Evaluate** -- compare, critique, or design solutions
+
+Every question includes an explanation (for objective questions) or a rubric (for open-ended ones). No trick questions -- the goal is to test understanding.
+
+#### Output modes
+
+| Mode | What you get |
+|---|---|
+| **Student view** | Questions only (for distribution to the group) |
+| **Answer key** | Questions + correct answers + explanations |
+| **Grading rubric** | Point allocations + rubric criteria for open-ended questions |
+
+#### Submitting and grading answers
+
+1. Tell the agent your answers (e.g., "1. B, 2. A, 3. True")
+2. The agent scores objective questions automatically
+3. For open-ended questions, it evaluates against the rubric
+4. Results are saved to your progress record
+5. You get feedback: strong areas, weak areas with material recommendations, and next steps
+
+#### Storage
+
+Assessments are saved to `data/assessments/{group-id}/{assessment-id}.json`.
+
+Assessment IDs follow the format: `{topic-slug}-{type}-week{N}-{4-char-hex}` (e.g., `wave-functions-quiz-week2-a3f1`).
+
+---
+
+### 6. Tracking Progress
+
+The progress tracker monitors individual and group performance over time.
+
+#### Logging completed work
+
+Tell the agent what you finished:
+
+> "I finished reading Schutz chapters 1-3 and completed the week 2 quiz."
+
+The agent records:
+- **Materials completed** (with date, notes, and optional score)
+- **Assessment scores** (date, score, total, percentage)
+- **Milestones met** (checked against the learning plan)
+- **Activity streaks** (consecutive weeks with at least one completion)
+
+#### Member status categories
+
+| Status | Criteria |
+|---|---|
+| **Ahead** | Current week > group average + 1 |
+| **On-track** | Within 1 week of average AND avg score >= 70% |
+| **Needs-help** | More than 1 week behind average OR avg score < 60% |
+| **Inactive** | No progress logged in 2+ weeks |
+
+#### Progress reports
+
+Reports contain five sections:
+
+1. **Group overview** -- plan progress, average assessment score, milestone completion rate
+2. **Individual breakdown** -- table with each member's current week, avg score, materials done, status, streak
+3. **Alerts** -- flags members with needs-help or inactive status with suggested remediation
+4. **Celebrations** -- recognizes milestone achievements and study streaks
+5. **Recommendations** -- who should review what, suggested peer pairings, whether to generate the next quiz
+
+#### Streaks
+
+- A streak increments when you complete at least 1 material or assessment in a calendar week
+- Resets to 0 after a week with no activity
+- Displayed in reports to encourage consistent participation
+
+#### Storage
+
+- Per-member: `data/progress/{group-id}/{member-id}.json`
+- Group summary: `data/progress/{group-id}/summary.json`
+
+---
+
+### 7. Managing Groups & Members
+
+#### Quick reference
+
+| Action | What to do |
+|---|---|
+| **List all groups** | "Show me all active groups" |
+| **List all members** | "Who is in the quantum beginner group?" |
+| **List all personas** | "Show me registered personas who haven't joined a group" |
+| **Add member to group** | "Add alex-rivera to the astrophysics beginner group" |
+| **Remove member** | "Remove maria-chen from the quantum group" |
+| **Deactivate a group** | "Deactivate the thermodynamics advanced group" (sets status to inactive, runs quit flow for all members) |
+
+#### Group JSON format
+
+```json
+{
+  "id": "quantum-particle-physics-beginner",
+  "name": "Quantum & Particle Physics (Beginner)",
+  "interest": "quantum-mechanics",
+  "related_interests": ["particle-physics", "nuclear-physics", "optics"],
+  "level": "beginner",
+  "members": ["priya-sharma", "lily-tanaka"],
+  "created": "2026-04-02",
+  "status": "active"
+}
+```
+
+Key fields:
+- `interest` -- the group's primary topic (used for matching)
+- `related_interests` -- secondary topics (also used for matching, at lower weight)
+- `level` -- beginner, intermediate, or advanced (determines material difficulty)
+- `status` -- "active" or "inactive"
+
+---
+
+## Common Workflows
+
+The orchestrator handles multi-step workflows automatically. You can trigger them in a single prompt.
+
+### New Group Onboarding (end-to-end)
+
+> "Let's set up the quantum beginner group end-to-end."
+
+What happens (in order):
+1. **group-formation** -- verify/create the group, confirm members
+2. **material-collection** -- gather initial resources, confirm catalog
+3. **learning-plan** -- create the week-by-week study plan
+4. **quiz-design** -- generate the Week 1 quiz
+5. **progress-tracking** -- initialize progress files for all members
+
+### Weekly Check-in
+
+> "Run a weekly check-in for the astrophysics intermediate group."
+
+What happens:
+1. **progress-tracking** -- log what members completed this week
+2. **progress-tracking** -- generate the group progress report
+3. **quiz-design** -- generate a quiz for the completed week (if not done yet)
+4. **material-collection** -- recommend materials for next week
+
+### Struggling Member Support
+
+> "Priya is falling behind in quantum. Help her catch up."
+
+What happens:
+1. **progress-tracking** -- identify the specific gaps and weak topics
+2. **material-collection** -- find easier or supplementary materials
+3. **quiz-design** -- generate targeted practice problems at lower difficulty
+4. **learning-plan** -- optionally adjust the pace for the member
 
 ---
 
 ## Prompting Guide
 
-The agent responds to natural language -- no special syntax required. Below are example prompts organized by what you want to do. Use them as-is or adapt them to your situation.
+The agent responds to natural language. No special syntax, commands, or formatting required. Below are examples organized by task.
 
 ### Registering & Joining
 
@@ -293,8 +624,6 @@ The agent responds to natural language -- no special syntax required. Below are 
 
 ### Multi-Step Workflows
 
-You can request entire workflows in one prompt:
-
 | What You Want | Example Prompt |
 |---|---|
 | Onboard a new group | "Let's set up the quantum beginner group end-to-end: collect materials, create a learning plan, and generate the first quiz." |
@@ -324,10 +653,171 @@ You can request entire workflows in one prompt:
 
 ---
 
+## Data Model Reference
+
+All persistent data is stored as JSON and Markdown files under `data/`. No database required.
+
+### Directory structure
+
+```
+data/
+  personas/{member-id}.json          # Registered candidates (not yet in a group)
+  members/{member-id}.json           # Active members (assigned to 1+ groups)
+  groups/{group-id}.json             # Group definitions and rosters
+  materials/{group-id}/
+    index.json                       # Resource catalog for the group
+    {material-id}.md                 # Individual resource with description & notes
+  plans/{group-id}/plan.json         # Weekly learning plan
+  assessments/{group-id}/
+    {assessment-id}.json             # Quizzes, tests, practice sets
+  progress/{group-id}/
+    {member-id}.json                 # Per-member progress log
+    summary.json                     # Aggregate group stats
+```
+
+### Member lifecycle
+
+```
+Register --> data/personas/    (candidate -- no group yet)
+                |
+          Join group(s)
+                |
+                v
+            data/members/      (active participant -- tracked by progress)
+                |
+          Leave all groups
+                |
+                v
+            data/personas/     (back to candidate status)
+```
+
+### ID conventions
+
+| Entity | Format | Example |
+|---|---|---|
+| Member/Persona | lowercase hyphenated name | `maria-chen` |
+| Group | `{topic-slug}-{level}` | `quantum-particle-physics-beginner` |
+| Material | lowercase slug of title | `griffiths-quantum-mechanics` |
+| Assessment | `{topic}-{type}-week{N}-{hex}` | `wave-functions-quiz-week2-a3f1` |
+
+### Key relationships
+
+```
+Persona/Member --[groups]--> Group --[members]--> Member
+Group --[materials dir]--> Material catalog
+Group --[plans dir]--> Learning Plan --[materials refs]--> Materials
+Group --[assessments dir]--> Assessment --[covers_weeks]--> Plan weeks
+Group --[progress dir]--> Member Progress --[assessments]--> Assessment scores
+```
+
+---
+
+## Skills Reference
+
+All agent skills live in `.claude/skills/`. Each skill is a self-contained Markdown file that defines the agent's behavior for a specific domain.
+
+| Skill | File | Purpose |
+|---|---|---|
+| **orchestrator** | `.claude/skills/orchestrator/SKILL.md` | Master coordinator -- parses intent, routes to skills, manages multi-skill workflows |
+| **group-formation** | `.claude/skills/group-formation/SKILL.md` | Member registration, interest & level matching, group creation, quit flow |
+| **material-collection** | `.claude/skills/material-collection/SKILL.md` | Resource CRUD, search, ratings, annotations, recommendations |
+| **learning-plan** | `.claude/skills/learning-plan/SKILL.md` | Week-by-week study plans with objectives, materials, activities, milestones |
+| **quiz-design** | `.claude/skills/quiz-design/SKILL.md` | Assessment generation, answer keys, rubrics, grading, feedback |
+| **progress-tracking** | `.claude/skills/progress-tracking/SKILL.md` | Progress logging, status tracking, reports, alerts, streaks, celebrations |
+
+### Orchestrator routing
+
+The orchestrator matches your message to a skill using trigger phrases:
+
+| Trigger Phrases | Routed To |
+|---|---|
+| "new group", "add member", "find partners", "register", "join" | group-formation |
+| "add resource", "find materials", "recommend reading", "share link" | material-collection |
+| "create plan", "schedule", "syllabus", "extend class", "weekly plan" | learning-plan |
+| "quiz", "test", "practice problems", "assessment", "exam" | quiz-design |
+| "progress", "how am I doing", "report", "milestone", "check-in" | progress-tracking |
+
+If your request is ambiguous, the orchestrator will ask a clarifying question.
+
+---
+
+## Current Pre-Populated Data
+
+The project ships with sample data for a physics learning community, ready for immediate use.
+
+### Personas (9 registered candidates)
+
+| Name | Interests | Level(s) | Availability |
+|---|---|---|---|
+| Maria Chen | Quantum mechanics, particle physics, linear algebra | Intermediate / Beginner / Advanced | 6 hrs/week, evenings & weekends |
+| Priya Sharma | Quantum mechanics, mathematics, physics | -- | -- |
+| Sofia Petrov | Particle physics, QFT, experimental physics | -- | -- |
+| Lily Tanaka | Particle physics, quantum mechanics, experimental physics | -- | -- |
+| Emma Larsson | Classical mechanics, relativity, mathematics | Intermediate / Beginner | -- |
+| Omar Hassan | Classical mechanics, general relativity, mathematical physics | Advanced / Intermediate | 5 hrs/week, afternoons & evenings |
+| Alex Rivera | Astrophysics, thermodynamics, general relativity | Intermediate / Intermediate / Beginner | 7 hrs/week, evenings & weekends |
+| James Okafor | Thermodynamics, quantum mechanics, physics education | -- | -- |
+| David Kim | Thermodynamics, statistical mechanics, computational physics | Beginner / Intermediate | 5 hrs/week |
+
+### Groups (8 level-specific groups)
+
+| # | Group | Level | Materials | Members |
+|---|---|---|---|---|
+| 1 | Quantum & Particle Physics (Beginner) | Beginner | 2 books | 2 |
+| 2 | Quantum & Particle Physics (Intermediate) | Intermediate | 4 books | 2 |
+| 3 | Quantum & Particle Physics (Advanced) | Advanced | 1 book | 0 |
+| 4 | Astrophysics & General Relativity (Beginner) | Beginner | 2 books | 1 |
+| 5 | Astrophysics & General Relativity (Intermediate) | Intermediate | 4 books | 1 |
+| 6 | Astrophysics & General Relativity (Advanced) | Advanced | 1 book | 0 |
+| 7 | Thermodynamics & Statistical Mechanics (Beginner) | Beginner | 4 books | 2 |
+| 8 | Thermodynamics & Statistical Mechanics (Advanced) | Advanced | 2 books | 0 |
+
+### Materials (20 curated textbooks)
+
+**Quantum & Particle Physics:**
+- Beginner: Feynman Lectures Vol. III, Zettili
+- Intermediate: Griffiths QM, Cohen-Tannoudji, Shankar, Griffiths Particles
+- Advanced: Halzen & Martin
+
+**Astrophysics & General Relativity:**
+- Beginner: Schutz, Hartle
+- Intermediate: Carroll, Zee, Carroll & Ostlie, Maoz
+- Advanced: Misner, Thorne & Wheeler
+
+**Thermodynamics & Statistical Mechanics:**
+- Beginner: Schroeder, Kittel & Kroemer, Blundell, Stowe
+- Advanced: Pathria & Beale, Landau & Lifshitz
+
+### Not yet created
+
+| Data | Status |
+|---|---|
+| Learning plans | Ready to create (ask the agent) |
+| Assessments | Ready to generate (ask the agent) |
+| Progress records | Initialized when progress tracking starts |
+
+---
+
+## Troubleshooting
+
+| Problem | Solution |
+|---|---|
+| **"No groups found"** | Check that `data/groups/` contains `.json` files. The agent can create groups for you. |
+| **Agent doesn't route correctly** | Be more specific in your prompt. Include keywords like "register", "quiz", or "progress report". |
+| **"Member not found"** | Check whether the person is still in `data/personas/` (not yet promoted) or `data/members/`. |
+| **Materials not showing** | Materials are scoped to a specific group. Make sure you're asking about the right group ID. |
+| **Plan references missing materials** | The agent validates material IDs. If a material was archived or deleted, update the plan. |
+| **Data directory missing** | The agent creates directories as needed. You can also run `mkdir -p data/{personas,members,groups,materials,plans,assessments,progress}`. |
+| **Hooks errors on startup** | The `settings.json` hooks reference `entire` CLI commands. These are optional and won't block the agent if unavailable. |
+
+---
+
 ## Tips
 
-- **You can join multiple groups** -- if your interests span topics, the agent will match you to all relevant groups at the right level.
-- **No interest yet? No problem** -- register with just your name and availability; the agent keeps your profile for later.
+- **You can join multiple groups** -- if your interests span topics, the agent matches you to all relevant groups at the right level.
+- **No interest yet? No problem** -- register with just your name and availability. The agent keeps your profile for later.
 - **Materials drive everything** -- the more resources your group collects, the better the learning plans and quizzes will be.
 - **Check in weekly** -- the progress tracker rewards consistency with streaks and flags anyone falling behind early.
-- **Level up** -- as you progress, you can switch from a beginner group to intermediate or advanced.
+- **Level up** -- as you progress, switch from a beginner group to intermediate or advanced.
+- **Conversation is stateful** -- the agent remembers context within a session, so you don't need to repeat the group name every time.
+- **The agent suggests next steps** -- after every action, it recommends what to do next. Follow the flow or ask for something else.
